@@ -1,6 +1,6 @@
 # 🧠 TERRA-FIRE: Master Project Memory & Context (`gemini.md`)
 > **AI Assistant Reference Manual & Technical Knowledge Base**  
-> **Last Updated:** November 17, 2026 | **Project Status:** TRL 3 Validated ➔ **READY FOR ADVANCED ANALYTICS** (Activities 3, 4, 5, 6, 7 & 8 Complete)
+> **Last Updated:** November 24, 2026 | **Project Status:** TRL 3 Validated ➔ **`DEEP LEARNING RECOMMENDED`** & **`EXPLAINABLE AND READY`** (Activities 3, 4, 5, 6, 7, 8, 9 & 10 Complete)
 
 ---
 
@@ -91,7 +91,7 @@ $$v_{10} = -(ws_{kmh} / 3.6) \cdot \cos(\theta_{rad}) \quad (\text{meridional, s
 
 ---
 
-## 🔬 6. Empirical Intelligence, Variable Impact, PCA, Supervised ML & Segmentation Reference (Activities 4, 5, 6, 7 & 8)
+## 🔬 6. Empirical Intelligence, Variable Impact, PCA, Supervised ML, Segmentation, Deep Learning & Explainable AI Reference (Activities 4–10)
 
 ### A. Key Group Contrasts (Activity 4 — Data Intelligence Lab)
 - **Anthropogenic Proximity Shift:** `dist_agri_m` drops from a baseline mean of $1,650.7\text{ m}$ (median $1,200\text{ m}$) to **$651.6\text{ m}$** (median **$420\text{ m}$**, $\Delta = -60.53\%, p < 10^{-30}$) during ignitions; `dist_roads_m` drops from median $480\text{ m}$ to **$150\text{ m}$** ($\Delta = -62.32\%$).
@@ -165,6 +165,40 @@ $$v_{10} = -(ws_{kmh} / 3.6) \cdot \cos(\theta_{rad}) \quad (\text{meridional, s
    - **Cluster 2 (*Extreme Heatwave & Drought Desiccation Apex*, $N = 4,695 [25.69\%]$):** Centroid $\boldsymbol{\mu}_2 = (+2.662, +0.106, +0.681)$, $\bar{s}_2 = 0.2883$. Peak temperature ($28.62^\circ\text{C}$), extreme atmospheric suction ($\text{VPD}_{\max} = 2.89\text{ kPa}, \text{VPD}_{72\text{h}} = 3.05\text{ kPa}$), minimum RH ($13.54\%$), depleted soil moisture ($0.158\text{ m}^3/\text{m}^3$), and $34.7$ rainless days (`Mar–Jun`). Post-hoc wildfire hazard: **$8.26\%$ ($388$ fires, $44.29\%$ of all fires, $1.72\times$ lift, $12.57\times$ higher than Cluster 1)**. Together, **Clusters 2 and 0 capture $83.22\%$ of all regional wildfires ($729 / 876$)**.
    - **Cluster 3 (*Warm Monsoon Hydrated & Green-Up Valley*, $N = 4,723 [25.84\%]$):** Centroid $\boldsymbol{\mu}_3 = (-2.109, -1.487, +0.782)$, $\bar{s}_3 = 0.3114$. Active summer monsoon rainfall ($\text{Precip}_{72\text{h}} = 14.46\text{ mm}$, $0.8\text{ d}$ since rain), high RH ($48.69\%$), saturated soil ($0.342\text{ m}^3/\text{m}^3$), and peak canopy greenness (`ndmi` $= +0.323$) (`Jul–Oct`). Suppresses valley wildfire hazard by $67.5\%$ relative to Cluster 2 (**$2.69\%$ hazard, $127$ fires, $14.50\%$ share**).
 
+### F. Deep Learning Innovation Reference (Activity 9 — Deep Learning Innovation Lab)
+1. **Leakage-Free Experimental Continuity (`PyTorch 2.15.0+cpu`, `RANDOM_STATE = 42`):**
+   - Preserves the exact Activity 7 80/20 stratified split ($14,620$ Train $\to 12,427$ Inner Train [$596$ fires] + $2,193$ Validation [$105$ fires]; $3,655$ untouched Holdout Test [$175$ fires]). `StandardScaler` and `PCA(n_components=3)` fitted strictly on `X_train`. Trained via **Focal-Weighted BCE Loss** (`pos_weight = 5.0`, $\gamma = 1.0$) + **AdamW** (`weight_decay = 1e-4`) + **CosineAnnealingLR** + Early Stopping (`patience = 18`).
+2. **Model DL-1 (`DeepWildfireDNN` — Static 4-Layer Residual/Regularized MLP, $\mathbb{R}^{12} \to 128 \to 64 \to 32 \to 16 \to 1$):**
+   - **Parameters & Footprint:** $23,265$ trainable params (`models/deep_dnn_model.pt`, $200.9\text{ KB}$ including PCA 3D variant), CPU Train `33.71 s` (Best Ep `99`), Holdout Batch Inf `8.88 ms` (`2.43 µs/sample`).
+   - **Holdout Test Performance (`Orig 12D`):** **$\text{ROC-AUC} = 0.8871$**, **$\text{PR-AUC} = 0.2666$ ($5.57\times$ lift)**, $\text{Brier} = 0.0752$; at $\tau = 0.500$: $\text{Acc} = 90.15\%$, $\text{Prec} = 25.59\%$, $\text{Rec} = 55.43\%$, $\text{F1} = 0.3502$; at $\tau^* = 0.605$: $\text{Acc} = 93.87\%$, $\text{Prec} = 34.97\%$, $\text{Rec} = 32.57\%$, $\text{F1} = 0.3373$; Latent PC1 Cohen's $d = +1.0841$.
+   - **PCA 3D Benchmark (`DL-1b`, $22,113$ params, Best Ep `53`, `20.03 s`):** $\text{ROC-AUC} = 0.8256$ (beats Act. 7 MLP PCA 3D `0.8205`), $\text{PR-AUC} = 0.1859$ ($+8.4\%$ vs. `0.1715`), $\text{Acc} = 92.80\%$, $\text{F1} = 0.2633$.
+   - **Key Finding:** Confirming Grinsztajn et al. (2022), deeper static dense layers alone do not surpass Activity 7's compact `MLPClassifier (64×32, 2,945 params, ROC-AUC = 0.9049)` on 12D daily snapshots.
+3. **Model DL-2 (`TemporalWildfire1DCNN` — Spatiotemporal 1D-CNN, Causal 7-Day × 12D Sequences):**
+   - **Architecture & Footprint:** `Conv1d(12→64→64[skip]→32, k=3) + BatchNorm1d + ReLU + GlobalMaxPool1d + Dense(32→16→1)`, $21,793$ trainable params (`models/temporal_1d_cnn_model.pt`, **$97.1\text{ KB}$**), CPU Train `55.35 s` (Best Ep `100`), Holdout Batch Inf **$16.17\text{ ms}$ (`4.42 µs/sample`, $100\times$ faster than `SVC RBF`)**.
+   - **Holdout Test Performance (`N = 3,655`, Decisive Benchmark Winner):** **$\text{ROC-AUC} = 0.9296$ ($+2.47\text{ pts}$ vs. Act. 7 MLP `0.9049`)**, **$\text{PR-AUC} = 0.3495$ ($+23.1\%$ relative lift vs. `0.2839`; $7.30\times$ prevalence lift)**, $\text{Brier} = 0.0621$; at balanced $\tau = 0.500$: **$\text{Acc} = 90.23\%$, $\text{Prec} = 29.96\%$, $\text{Rec} = 77.71\%$ ($136/175$ fires; $-53.6\%$ FN reduction vs. calibrated Act. 7 MLP), $\text{F1} = 0.4324$ ($+8.8\%$ relative)**; at $\tau^* = 0.615$: $\text{Acc} = 93.73\%$, $\text{Prec} = 36.36\%$, $\text{Rec} = 41.14\%$, $\text{F1} = 0.3861$; at $\tau_{\text{sens}} = 0.454$: **Screening Recall $= 82.29\%$ ($144/175$ fires)**. Latent PC1 Cohen's $d = +1.3487$ ($+27.4\%$ vs. Act. 6 PCA).
+4. **Auxiliary Chronological Block Audit (`cutoff_date = 2024-08-07`, zero adjacent-day overlap, `N_test = 3,675`):**
+   - `DL-1 (Deep DNN)`: $\text{ROC-AUC} = 0.8600$, $\text{PR-AUC} = 0.3063$, $\text{F1} = 0.3582$. `DL-2 (1D-CNN)`: $\text{ROC-AUC} = 0.8459$, $\text{PR-AUC} = 0.2179$, $\text{Brier} = 0.0556$. Confirms multi-year (2015–2025) historical expansion is required before TRL 7 field deployment.
+5. **Formal Innovation Classification:** **`DEEP LEARNING RECOMMENDED`** (Hybrid Temporal 1D-CNN core + Activity 7 MLP cold-start fallback; `fig38`–`fig40`, `Work/Activity 9. Deep Learning Innovation Lab.docx` with 518 native `<m:oMath>` equations).
+
+### G. Explainable AI Reference (Activity 10 — Explainable AI Workshop)
+1. **Strict Zero-Retraining Post-Hoc Protocol (`shap 0.54.1`, `lime`, `RANDOM_STATE = 42`):**
+   - Loads frozen Activity 7 **`MLPClassifier (64×32 ReLU, 12D)`** (`models/mlp_ann_model.pkl`, $2,945$ params, verified Holdout Test $\text{ROC-AUC} = 0.9049$, $\text{PR-AUC} = 0.2839$, $\text{F1} = 0.3974$, $\text{Accuracy} = 92.45\%$ at $\tau^* = 0.615$) and its persisted `StandardScaler` strictly read-only on the exact 80/20 stratified split ($14,620 / 3,655$). Cross-referenced read-only with 3D PCA MLP ($\text{ROC-AUC} = 0.8205$), Activity 8 `KMeans (K*=4)`, and Activity 9 `DeepWildfireDNN`.
+2. **Global SHAP Ranking (`shap.KernelExplainer`, $K = 50$ `shap.kmeans` background, $\phi_0 = 0.15341$, $N_{\text{SHAP}} = 300$, max additivity error $= 2.16 \times 10^{-15}$):**
+   - **#1 `dist_agri_m`:** $\mathbb{E}[|\phi|] = 0.1050$ ($22.15\%, \rho(x,\phi) = -0.960$, sharp $< 1,000\text{ m}$ risk hinge).
+   - **#2 `dist_roads_m`:** $\mathbb{E}[|\phi|] = 0.0901$ ($19.02\%, \rho(x,\phi) = +0.573$ — collinear suppressor counterbalance to `dist_agri_m` under $\text{VIF} > 40$).
+   - **#3 `elevation_m`:** $\mathbb{E}[|\phi|] = 0.0622$ ($13.12\%, \rho = -0.524$); **#4 `slope_deg`:** $0.0400$ ($8.44\%$, non-linear).
+   - **#5 `soil_moist_mean` (#1 Dynamic Weather Driver):** $\mathbb{E}[|\phi|] = 0.0366$ ($7.73\%, \rho = -0.753$; suppresses monsoon Cluster 3 by $-0.041$).
+   - **#6–#12:** `days_since_rain` ($0.0333, 7.03\%$), `vpd_72h_max_kpa` ($0.0209, 4.41\%$), `ndmi` ($0.0201, 4.24\%, \rho = -0.274$), `vpd_max_kpa` ($0.0198, 4.18\%, \rho = +0.529$), `rh_2m_min_pct` ($0.0183, 3.85\%, \rho = -0.567$), `temp_2m_max_c` ($0.0176, 3.71\%, \rho = +0.398$), `precip_72h_sum_mm` ($0.0099, 2.10\%$).
+   - **Exact 3D PCA MLP SHAP ($2^3 = 8$ coalitions, $\text{VIF} = 1.00$):** Completely eliminates collinear sign-inversion: `PC2` ($0.1111, \rho = -0.919$), `PC1` ($0.0986, \rho = +0.958$), `PC3` ($0.0272, \rho = -0.818$).
+3. **Local LIME 4-Case Audit (`LimeTabularExplainer`, instance-centered continuous sampling, `kernel_width = 1.5`, $5,000$ perturbations):**
+   - **Case 1 (Rep. TP — `AGS_V14 @ 2023-06-03`, C2, $y=1, \hat{p}=0.9675$):** Top LIME drivers `dist_agri_m` ($+0.163$), `soil_moist_mean` ($+0.070$), `vpd_max_kpa` ($+0.052$), `temp_2m_max_c` ($+0.024$); $R^2 = 0.211$, local $\rho_{\text{SHAP}} = +0.448$.
+   - **Case 2 (Rep. TN — `AGS_V16 @ 2024-10-28`, C1 Sierra Fría, $y=0, \hat{p} \approx 0.0000$):** `dist_agri_m` ($-0.113$), `slope_deg` ($-0.038$), `elevation_m` ($-0.031$); `5/5` top-5 overlap, local $\rho_{\text{SHAP}} = +0.893$ ($p = 9.1 \times 10^{-5}$).
+   - **Case 3 (Critical FP — `AGS_V19 @ 2023-06-20`, C2, $y=0, \hat{p}=0.9846$):** Extreme unsparked fire weather ($34.3^\circ\text{C}, 9\%$ RH, $3.87\text{ kPa}$ VPD, `dist_agri = 420 m`), proving physically valid flammability alert; local $\rho_{\text{SHAP}} = +0.715$.
+   - **Case 4 (Critical FN — `AGS_V14 @ 2023-01-01`, C0 Cured Valley, $y=1, \hat{p}=0.4152 < \tau^*=0.615$):** `dist_agri_m` ($+0.186$), `slope_deg` ($+0.078$), `ndmi = -0.062` ($+0.022$) vs. cool winter `vpd_max_kpa = 1.07 kPa` (SHAP $-0.101$); $R^2 = 0.345$, local $\rho_{\text{SHAP}} = +0.813$.
+4. **Cross-Method Consistency & Formal Recommendation (`models/activity10_xai_summary.json`, `Work/activity10_xai_summary.json`, `fig41`–`fig44`):**
+   - **Global SHAP vs. Aggregated LIME ($N = 60$):** Spearman **$\rho = 0.9091$ ($p = 4.19 \times 10^{-5}$)**, Kendall **$\tau = 0.7576$ ($p = 2.40 \times 10^{-4}$)**; Matched-Sample $\rho = 0.8671$; SHAP vs. Act. 7 PermImp **$\rho = 0.9091$**; Act. 7 MLP vs. Act. 9 `DeepWildfireDNN` **$\rho = 0.7552$ ($p = 0.0045$)**; Median local signed SHAP–LIME $\rho = +0.7303$; Mean LIME $R^2 = 0.2858$.
+   - **Formal Classification:** **`EXPLAINABLE AND READY`** (with 2 governance guardrails: aggregate collinear spatial SHAP $\phi_{\text{dist\_agri}} + \phi_{\text{dist\_roads}}$ in field UIs, and enable Cluster 0 Winter Cured-Biomass Advisory Watch $\hat{p} \ge 0.35$ when `NDMI < 0`).
+
 ---
 
 ## 💻 7. Quick Execution & Command Reference
@@ -177,7 +211,7 @@ source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### Run Standalone Analytical & Machine Learning Engines
+### Run Standalone Analytical, Machine Learning & Deep Learning Engines
 ```bash
 # Activity 3: Full ETL Pipeline & 7-Gate QA Validation
 python -m src.pipeline
@@ -196,6 +230,17 @@ python src/machine_learning_challenge.py
 
 # Activity 8: Unsupervised K-Means Intelligent Segmentation & Centroid Cartography (fig34 - fig37)
 python src/intelligent_segmentation_lab.py
+
+# Activity 9: PyTorch Deep Learning Innovation Lab (DL-1 DNN & DL-2 Temporal 1D-CNN, fig38 - fig40)
+python src/deep_learning_innovation_lab.py
+
+# Activity 9: Build & XML-Verify Native OMML Word Report (Work/Activity 9. Deep Learning Innovation Lab.docx)
+python src/build_activity9_docx.py
+
+# Activity 10: Explainable AI Workshop (Global & Local SHAP + LIME, Zero Retraining, fig41 - fig44)
+python Work/explainable_ai_workshop.py
+python src/build_activity10_notebook.py
+python src/build_activity10_docx.py
 ```
 
 ### Launch Interactive Notebooks
@@ -206,6 +251,8 @@ jupyter lab notebooks/variable_impact_analysis.ipynb
 jupyter lab notebooks/pattern_discovery_challenge.ipynb
 jupyter lab notebooks/machine_learning_challenge.ipynb
 jupyter lab notebooks/intelligent_segmentation_lab.ipynb
+jupyter lab notebooks/deep_learning_innovation_lab.ipynb
+jupyter lab Work/explainable_ai_workshop.ipynb
 ```
 
 ---
@@ -217,4 +264,6 @@ jupyter lab notebooks/intelligent_segmentation_lab.ipynb
 4. **Activity 6 (Completed):** Pattern Discovery Challenge — Unified 12-to-3 Spatiotemporal PCA (`PCA(n_components=3)` retaining $87.87\%$ variance in `['PC1', 'PC2', 'PC3']`), Quadrant IV discovery ($68.61\%$ of fires), seasonal hysteresis loop, and Hotelling's $T^2$ outlier diagnostics (`fig21`–`fig27`, **READY FOR SEGMENTATION**).
 5. **Activity 7 (Completed):** Machine Learning Challenge — Leakage-free 80/20 supervised classification (`GaussianNB`, `SVC` RBF, `MLPClassifier` $64 \times 32$) across PCA 3D and Original 12D (`MLP` Test $\text{ROC-AUC} = 0.8205$ in 3D / $0.9049$ in 12D; `SVC` Balanced Recall $= 77.71\%$ in 3D / $79.43\%$ in 12D), serialized models in `models/*.pkl`, and decision boundary cartography (`fig28`–`fig33`, **READY FOR MODEL VALIDATION**).
 6. **Activity 8 (Completed):** Intelligent Segmentation Lab — Unsupervised $K$-Means (`K*=4`, `init='k-means++'`) in the 3D Orthogonal PCA Subspace ($\text{WCSS} = 73,645.77, 61.78\%$ variance explained, $\text{Silhouette} = 0.3039 [+21.7\%\text{ vs. 12D}], \text{DBI} = 1.0474$), uncovering 4 pyro-climatic regimes where Cluster 2 ($8.26\%$ hazard) and Cluster 0 ($5.86\%$ hazard) capture $83.22\%$ of all regional wildfires (`models/kmeans_segmentation_model.pkl`, `fig34`–`fig37`, **READY FOR ADVANCED ANALYTICS**).
-7. **Upcoming Advanced Analytical Stages:** *Model Performance Validation* (5-Fold Spatially Blocked `GroupKFold` by `voxel_id` & regime-stratified calibration), *Explainable AI Workshop* (SHAP/LIME cluster-conditioned attribution), *Deep Learning Innovation Lab* (Temporal 1D-CNN/LSTM sequence modeling), and *Predictive Intelligence Engine* (Hybrid supervised + unsupervised offline tactical PWA).
+7. **Activity 9 (Completed):** Deep Learning Innovation Lab — Deterministic PyTorch Deep Residual DNN (`DL-1`, $\text{ROC-AUC} = 0.8871$) & Spatiotemporal 1D-CNN (`DL-2`, causal 7-day × 12D, Test $\text{ROC-AUC} = 0.9296$, $\text{PR-AUC} = 0.3495 [+23.1\%]$, $\text{F1} = 0.4324$, Screening Recall $= 82.29\%$, $97.1\text{ KB}$, $16.17\text{ ms}$ CPU inference), serialized `.pt` checkpoints, dashboards (`fig38`–`fig40`), and native OMML Word document (**`DEEP LEARNING RECOMMENDED`**).
+8. **Activity 10 (Completed):** Explainable AI Workshop — Strictly read-only post-hoc SHAP & LIME transparency audit of frozen Activity 7 `MLPClassifier (64×32, 12D)` ($\max|\text{err}| = 2.16 \times 10^{-15}$, Global SHAP vs. LIME Spearman $\rho = 0.9091$, 4-case TP/TN/FP/FN audit, regime-conditioned trust heatmap across Clusters 0–3, dashboards `fig41`–`fig44`, executed notebook, and native OMML Word deliverable in `Work/`, **`EXPLAINABLE AND READY`**).
+9. **Upcoming Production Stages:** *Multi-Year Data Expansion (2015–2025 ERA5-Land + CONAFOR)* + *Spatially Blocked `GroupKFold` Validation*, *Grouped-SHAP NOM-015 Stakeholder UI + Cluster 0 Advisory Watch*, and *Predictive Intelligence Engine* (ONNX/WebAssembly offline tactical PWA for Sierra Fría brigades).
