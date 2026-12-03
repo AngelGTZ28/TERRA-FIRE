@@ -1,6 +1,6 @@
 # 🧠 TERRA-FIRE: Master Project Memory & Context (`gemini.md`)
 > **AI Assistant Reference Manual & Technical Knowledge Base**  
-> **Last Updated:** November 24, 2026 | **Project Status:** TRL 3 Validated ➔ **`DEEP LEARNING RECOMMENDED`** & **`EXPLAINABLE AND READY`** (Activities 3, 4, 5, 6, 7, 8, 9 & 10 Complete)
+> **Last Updated:** December 2, 2026 | **Project Status:** **TRL 6 Demonstrated ➔ `CONDITIONALLY READY` (89.33% Weighted Index)** (Activities 3–10 + Integrative Project III Activities 5–6 Complete)
 
 ---
 
@@ -241,6 +241,14 @@ python src/build_activity9_docx.py
 python Work/explainable_ai_workshop.py
 python src/build_activity10_notebook.py
 python src/build_activity10_docx.py
+
+# Integrative Project III — Activity 5: TRL 5 Smart Solution Prototype Demo & Native OMML DOCX
+python src/prototype_demo_runner.py
+python src/build_activity5_docx.py
+
+# Integrative Project III — Activity 6: TRL 6 Pilot Validation Runner (25 Nodes, N=12 SUS/TAM, fig49 - fig52) & Native OMML DOCX
+python src/pilot_validation_runner.py
+python src/build_activity6_docx.py
 ```
 
 ### Launch Interactive Notebooks
@@ -266,4 +274,6 @@ jupyter lab Work/explainable_ai_workshop.ipynb
 6. **Activity 8 (Completed):** Intelligent Segmentation Lab — Unsupervised $K$-Means (`K*=4`, `init='k-means++'`) in the 3D Orthogonal PCA Subspace ($\text{WCSS} = 73,645.77, 61.78\%$ variance explained, $\text{Silhouette} = 0.3039 [+21.7\%\text{ vs. 12D}], \text{DBI} = 1.0474$), uncovering 4 pyro-climatic regimes where Cluster 2 ($8.26\%$ hazard) and Cluster 0 ($5.86\%$ hazard) capture $83.22\%$ of all regional wildfires (`models/kmeans_segmentation_model.pkl`, `fig34`–`fig37`, **READY FOR ADVANCED ANALYTICS**).
 7. **Activity 9 (Completed):** Deep Learning Innovation Lab — Deterministic PyTorch Deep Residual DNN (`DL-1`, $\text{ROC-AUC} = 0.8871$) & Spatiotemporal 1D-CNN (`DL-2`, causal 7-day × 12D, Test $\text{ROC-AUC} = 0.9296$, $\text{PR-AUC} = 0.3495 [+23.1\%]$, $\text{F1} = 0.4324$, Screening Recall $= 82.29\%$, $97.1\text{ KB}$, $16.17\text{ ms}$ CPU inference), serialized `.pt` checkpoints, dashboards (`fig38`–`fig40`), and native OMML Word document (**`DEEP LEARNING RECOMMENDED`**).
 8. **Activity 10 (Completed):** Explainable AI Workshop — Strictly read-only post-hoc SHAP & LIME transparency audit of frozen Activity 7 `MLPClassifier (64×32, 12D)` ($\max|\text{err}| = 2.16 \times 10^{-15}$, Global SHAP vs. LIME Spearman $\rho = 0.9091$, 4-case TP/TN/FP/FN audit, regime-conditioned trust heatmap across Clusters 0–3, dashboards `fig41`–`fig44`, executed notebook, and native OMML Word deliverable in `Work/`, **`EXPLAINABLE AND READY`**).
-9. **Upcoming Production Stages:** *Multi-Year Data Expansion (2015–2025 ERA5-Land + CONAFOR)* + *Spatially Blocked `GroupKFold` Validation*, *Grouped-SHAP NOM-015 Stakeholder UI + Cluster 0 Advisory Watch*, and *Predictive Intelligence Engine* (ONNX/WebAssembly offline tactical PWA for Sierra Fría brigades).
+9. **Integrative Project III — Activity 5 (Completed — TRL 5):** Smart Solution Prototype — Integrated 5-container Docker Compose microservices architecture (`frontend:8501` upgraded to single-screen **PyDeck WebGL Aguascalientes Tactical Geospatial Heatmap UI** with 509-point clipped IDW interpolation + plain-Spanish XAI cards + collapsible technical expander, `backend:8000`, `prediction:8001`, `explainability:8002`, `database:5432` on `terrafire_net`) loading frozen validated artifacts read-only (`:ro`). Verified across 4 real end-to-end scenarios ($L_{\text{pred}} = 1.4\text{–}2.1\text{ ms}$, $L_{\text{xai}} = 11.2\text{–}16.1\text{ ms}$, SHAP additivity error $\le 1.11 \times 10^{-16}$, Cluster 0 winter guardrail rescuing Scenario 3 into `STAGE 1: YELLOW WATCH`, PostgreSQL `init.sql` 25-voxel schema `PASS`, `docker compose config` validated), `docs/` guides, `fig45`–`fig48`, and native OMML Word report (`Work/Activity 5. Smart Solution Prototype.docx`, **`READY FOR TRL 6 PILOT`**, $93.5\%$ TRL 5 readiness).
+10. **Integrative Project III — Activity 6 (Completed — TRL 6 Demonstrated):** Pilot Validation Challenge — Deterministic end-to-end pilot evaluation (`src/pilot_validation_runner.py`, `random_state = 42`) operating strictly read-only across all **25 Aguascalientes & Sierra Fría monitoring nodes (`AGS_VOX_01`–`AGS_VOX_25`)** and **5 representative pilot tasks (`T1`–`T5`)** (`79` live API transactions, `100.0%` HTTP 200, mean $L_{\text{pilot}} = 30.70\text{ ms}$ [$95\%\text{ CI}: 19.32\text{–}42.08\text{ ms}$], 509-point IDW heatmap in `2.52–3.56 ms`, max SHAP additivity error `2.22e-16`, `25/25` Monsoon negative-control specificity, verified Cluster 0 winter guardrail, `PASS` PostgreSQL 16 ACID audit) paired with structured $N = 12$ stakeholder usability/TAM/SUS pilot evaluation (`pilot/user_feedback.csv`: **SUS $= 80.42 \pm 10.05$**, Cronbach's $\alpha = 0.9068$; **TCR $= 93.33\%$** [$56/60$]; **PU $= 4.52/5.0$**, **PEOU $= 4.19/5.0$**, **XAI Clarity $= 4.43/5.0$**, **Adoption Intent $= 4.36/5.0$**, TAM $r = 0.98$; **`91.7%` Tactical Heatmap UI preference**). Official `pilot/` documentation (`pilot_plan.md`, `user_feedback.csv`, `pilot_results.md`, `adoption_analysis.md`), 300 DPI figures (`fig49`–`fig52`), Spanish companion guide, and native OMML Word deliverable (`Work/Activity 6. Pilot Validation Challenge.docx`, `261` `<m:oMath>` equations, `0` `$` leaks). **Weighted TRL 6 Readiness Index $= 89.33\% \ge 85.0\%$ gate ➔ `CONDITIONALLY READY`** for TRL 7 field production pending 3 bounded hardening conditions (offline MBTiles/PWA basemaps for Sierra Fría, TLS 1.3 + JWT RBAC, and automated daily ERA5-Land/CONAGUA ingestion + 7-day `TemporalWildfire1DCNN` + Cluster 1 MLP–SVC epistemic divergence flag).
+11. **Next Gate (TRL 7 Operational Field Trial — 2027 Dry Season):** Execute the 6-week pre-production hardening roadmap (P1–P5) and conduct live dry-season co-design trials with CONAFOR Aguascalientes and ejido *comisariados*.
