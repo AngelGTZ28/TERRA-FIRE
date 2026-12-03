@@ -1,0 +1,142 @@
+# ==============================================================================
+# TERRA-FIRE: Predictive Wildfire Intelligence Smart Solution Prototype (TRL 5)
+# Activity 5: Multi-Container Microservices Orchestration
+# Usage: docker compose -f containers/docker-compose.yml up --build -d
+# ==============================================================================
+
+name: terra-fire-prototype
+
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: terrafire_database
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-terrafire}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-terrafire_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-terrafire_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - terrafire_pgdata:/var/lib/postgresql/data
+    networks:
+      - terrafire_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-terrafire} -d ${POSTGRES_DB:-terrafire_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  prediction:
+    build:
+      context: ../engine
+      dockerfile: Dockerfile
+    container_name: terrafire_prediction
+    restart: unless-stopped
+    environment:
+      MODELS_DIR: /app/models
+      DATA_PATH: /app/data/processed/terra_fire_spatiotemporal_matrix_v1.parquet
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8001:8001"
+    volumes:
+      - ../models:/app/models:ro
+      - ../data:/app/data:ro
+    networks:
+      - terrafire_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  explainability:
+    build:
+      context: ../explainability
+      dockerfile: Dockerfile
+    container_name: terrafire_explainability
+    restart: unless-stopped
+    environment:
+      MODELS_DIR: /app/models
+      DATA_PATH: /app/data/processed/terra_fire_spatiotemporal_matrix_v1.parquet
+      XAI_SUMMARY_PATH: /app/models/activity10_xai_summary.json
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8002:8002"
+    volumes:
+      - ../models:/app/models:ro
+      - ../data:/app/data:ro
+    networks:
+      - terrafire_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 25s
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: terrafire_backend
+    restart: unless-stopped
+    environment:
+      PREDICTION_SERVICE_URL: http://prediction:8001
+      EXPLAINABILITY_SERVICE_URL: http://explainability:8002
+      DATABASE_URL: postgresql://${POSTGRES_USER:-terrafire}:${POSTGRES_PASSWORD:-terrafire_pass}@database:5432/${POSTGRES_DB:-terrafire_db}
+      HTTP_TIMEOUT_SECONDS: "15.0"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+      prediction:
+        condition: service_healthy
+      explainability:
+        condition: service_healthy
+    networks:
+      - terrafire_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: terrafire_frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_API_URL: http://backend:8000
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - terrafire_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=5)"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+networks:
+  terrafire_net:
+    driver: bridge
+    name: terrafire_net
+
+volumes:
+  terrafire_pgdata:
+    name: terrafire_pgdata
