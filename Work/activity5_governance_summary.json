@@ -1,0 +1,813 @@
+{
+  "activity": "Activity 5. Responsible AI Governance Challenge",
+  "generated_at_utc": "2026-12-03T05:12:35.962811+00:00",
+  "random_state": 42,
+  "continuity_verification": {
+    "zero_retraining_verified": true,
+    "holdout_n_test": 3655,
+    "holdout_pos_test": 175,
+    "verified_mlp_12d_roc_auc": 0.90487,
+    "verified_svc_12d_roc_auc": 0.843205,
+    "mlp_tau_opt": 0.615,
+    "svc_tau_sens": 0.0977,
+    "c0_guardrail_threshold": 0.35,
+    "pilot_sus_mean": 80.417,
+    "pilot_tcr_pct": 93.333,
+    "pilot_xai_clarity": 4.433,
+    "pilot_trl6_index": 89.33,
+    "xai_shap_lime_rho": 0.9091,
+    "prototype_max_additivity_error": 2.22e-16
+  },
+  "overall_holdout_metrics": {
+    "n_samples": 3655,
+    "n_fires": 175,
+    "n_non_fires": 3480,
+    "base_fire_rate": 0.0479,
+    "mlp_mean_prob": 0.1179,
+    "svc_mean_prob": 0.0457,
+    "mlp_brier": 0.064,
+    "svc_brier": 0.0415,
+    "mlp_roc_auc": 0.9049,
+    "svc_roc_auc": 0.8432,
+    "mlp_stage2_red": {
+      "tp": 91,
+      "fp": 192,
+      "tn": 3288,
+      "fn": 84,
+      "tpr_recall": 0.52,
+      "fpr": 0.0552,
+      "precision": 0.3216,
+      "f1": 0.3974,
+      "alert_rate": 0.0774
+    },
+    "svc_screening": {
+      "tp": 122,
+      "fp": 625,
+      "tn": 2855,
+      "fn": 53,
+      "tpr_recall": 0.6971,
+      "fpr": 0.1796,
+      "precision": 0.1633,
+      "f1": 0.2646,
+      "alert_rate": 0.2044
+    },
+    "two_tier_combined": {
+      "tp": 135,
+      "fp": 668,
+      "tn": 2812,
+      "fn": 40,
+      "tpr_recall": 0.7714,
+      "fpr": 0.192,
+      "precision": 0.1681,
+      "f1": 0.2761,
+      "alert_rate": 0.2197
+    },
+    "c0_guardrail_rescues": 13
+  },
+  "cluster_fairness_audit": {
+    "Cluster_0": {
+      "n_samples": 1123,
+      "n_fires": 66,
+      "n_non_fires": 1057,
+      "base_fire_rate": 0.0588,
+      "mlp_mean_prob": 0.1383,
+      "svc_mean_prob": 0.0558,
+      "mlp_brier": 0.0746,
+      "svc_brier": 0.0504,
+      "mlp_roc_auc": 0.8678,
+      "svc_roc_auc": 0.8286,
+      "mlp_stage2_red": {
+        "tp": 30,
+        "fp": 64,
+        "tn": 993,
+        "fn": 36,
+        "tpr_recall": 0.4545,
+        "fpr": 0.0605,
+        "precision": 0.3191,
+        "f1": 0.375,
+        "alert_rate": 0.0837
+      },
+      "svc_screening": {
+        "tp": 48,
+        "fp": 228,
+        "tn": 829,
+        "fn": 18,
+        "tpr_recall": 0.7273,
+        "fpr": 0.2157,
+        "precision": 0.1739,
+        "f1": 0.2807,
+        "alert_rate": 0.2458
+      },
+      "two_tier_combined": {
+        "tp": 53,
+        "fp": 251,
+        "tn": 806,
+        "fn": 13,
+        "tpr_recall": 0.803,
+        "fpr": 0.2375,
+        "precision": 0.1743,
+        "f1": 0.2865,
+        "alert_rate": 0.2707
+      },
+      "c0_guardrail_rescues": 13,
+      "cluster_id": 0,
+      "cluster_name": "Cluster 0: Dormant Cured-Biomass Agricultural Valley",
+      "short_name": "C0: Dormant Cured Valley"
+    },
+    "Cluster_1": {
+      "n_samples": 635,
+      "n_fires": 6,
+      "n_non_fires": 629,
+      "base_fire_rate": 0.0094,
+      "mlp_mean_prob": 0.0176,
+      "svc_mean_prob": 0.0054,
+      "mlp_brier": 0.0105,
+      "svc_brier": 0.0092,
+      "mlp_roc_auc": 0.983,
+      "svc_roc_auc": 0.9642,
+      "mlp_stage2_red": {
+        "tp": 4,
+        "fp": 6,
+        "tn": 623,
+        "fn": 2,
+        "tpr_recall": 0.6667,
+        "fpr": 0.0095,
+        "precision": 0.4,
+        "f1": 0.5,
+        "alert_rate": 0.0157
+      },
+      "svc_screening": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 629,
+        "fn": 6,
+        "tpr_recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "alert_rate": 0.0
+      },
+      "two_tier_combined": {
+        "tp": 4,
+        "fp": 6,
+        "tn": 623,
+        "fn": 2,
+        "tpr_recall": 0.6667,
+        "fpr": 0.0095,
+        "precision": 0.4,
+        "f1": 0.5,
+        "alert_rate": 0.0157
+      },
+      "c0_guardrail_rescues": 0,
+      "cluster_id": 1,
+      "cluster_name": "Cluster 1: High-Altitude Sierra Fria Forest Sanctuary",
+      "short_name": "C1: Sierra Fría Sanctuary"
+    },
+    "Cluster_2": {
+      "n_samples": 934,
+      "n_fires": 78,
+      "n_non_fires": 856,
+      "base_fire_rate": 0.0835,
+      "mlp_mean_prob": 0.2052,
+      "svc_mean_prob": 0.0749,
+      "mlp_brier": 0.1126,
+      "svc_brier": 0.0707,
+      "mlp_roc_auc": 0.8708,
+      "svc_roc_auc": 0.7739,
+      "mlp_stage2_red": {
+        "tp": 50,
+        "fp": 96,
+        "tn": 760,
+        "fn": 28,
+        "tpr_recall": 0.641,
+        "fpr": 0.1121,
+        "precision": 0.3425,
+        "f1": 0.4464,
+        "alert_rate": 0.1563
+      },
+      "svc_screening": {
+        "tp": 61,
+        "fp": 289,
+        "tn": 567,
+        "fn": 17,
+        "tpr_recall": 0.7821,
+        "fpr": 0.3376,
+        "precision": 0.1743,
+        "f1": 0.285,
+        "alert_rate": 0.3747
+      },
+      "two_tier_combined": {
+        "tp": 65,
+        "fp": 298,
+        "tn": 558,
+        "fn": 13,
+        "tpr_recall": 0.8333,
+        "fpr": 0.3481,
+        "precision": 0.1791,
+        "f1": 0.2948,
+        "alert_rate": 0.3887
+      },
+      "c0_guardrail_rescues": 0,
+      "cluster_id": 2,
+      "cluster_name": "Cluster 2: Extreme Heatwave & Drought Desiccation Apex",
+      "short_name": "C2: Extreme Heatwave Apex"
+    },
+    "Cluster_3": {
+      "n_samples": 963,
+      "n_fires": 25,
+      "n_non_fires": 938,
+      "base_fire_rate": 0.026,
+      "mlp_mean_prob": 0.0754,
+      "svc_mean_prob": 0.0323,
+      "mlp_brier": 0.0397,
+      "svc_brier": 0.0241,
+      "mlp_roc_auc": 0.9155,
+      "svc_roc_auc": 0.8307,
+      "mlp_stage2_red": {
+        "tp": 7,
+        "fp": 26,
+        "tn": 912,
+        "fn": 18,
+        "tpr_recall": 0.28,
+        "fpr": 0.0277,
+        "precision": 0.2121,
+        "f1": 0.2414,
+        "alert_rate": 0.0343
+      },
+      "svc_screening": {
+        "tp": 13,
+        "fp": 108,
+        "tn": 830,
+        "fn": 12,
+        "tpr_recall": 0.52,
+        "fpr": 0.1151,
+        "precision": 0.1074,
+        "f1": 0.1781,
+        "alert_rate": 0.1256
+      },
+      "two_tier_combined": {
+        "tp": 13,
+        "fp": 113,
+        "tn": 825,
+        "fn": 12,
+        "tpr_recall": 0.52,
+        "fpr": 0.1205,
+        "precision": 0.1032,
+        "f1": 0.1722,
+        "alert_rate": 0.1308
+      },
+      "c0_guardrail_rescues": 0,
+      "cluster_id": 3,
+      "cluster_name": "Cluster 3: Warm Monsoon Hydrated & Green-Up Valley",
+      "short_name": "C3: Monsoon Hydrated Valley"
+    }
+  },
+  "fairness_disparity_summary": {
+    "mlp_eod_all_clusters": 0.3867,
+    "mlp_delta_fpr_all_clusters": 0.1026,
+    "mlp_eod_valley_clusters_0_2_3": 0.361,
+    "mlp_delta_fpr_valley_clusters_0_2_3": 0.0844,
+    "svc_eod_all_clusters": 0.7821,
+    "svc_delta_fpr_all_clusters": 0.3376,
+    "two_tier_eod_all_clusters": 0.3133,
+    "two_tier_delta_fpr_all_clusters": 0.3386,
+    "two_tier_eod_valley_clusters_0_2_3": 0.3133,
+    "two_tier_delta_fpr_valley_clusters_0_2_3": 0.2276,
+    "brier_range_mlp": [
+      0.0105,
+      0.1126
+    ],
+    "brier_range_svc": [
+      0.0092,
+      0.0707
+    ]
+  },
+  "elevation_fairness_audit": {
+    "Valley Interface (<2,000 m)": {
+      "n_samples": 982,
+      "n_fires": 124,
+      "n_non_fires": 858,
+      "base_fire_rate": 0.1263,
+      "mlp_mean_prob": 0.3246,
+      "svc_mean_prob": 0.126,
+      "mlp_brier": 0.1763,
+      "svc_brier": 0.1052,
+      "mlp_roc_auc": 0.79,
+      "svc_roc_auc": 0.6934,
+      "mlp_stage2_red": {
+        "tp": 73,
+        "fp": 159,
+        "tn": 699,
+        "fn": 51,
+        "tpr_recall": 0.5887,
+        "fpr": 0.1853,
+        "precision": 0.3147,
+        "f1": 0.4101,
+        "alert_rate": 0.2363
+      },
+      "svc_screening": {
+        "tp": 113,
+        "fp": 565,
+        "tn": 293,
+        "fn": 11,
+        "tpr_recall": 0.9113,
+        "fpr": 0.6585,
+        "precision": 0.1667,
+        "f1": 0.2818,
+        "alert_rate": 0.6904
+      },
+      "two_tier_combined": {
+        "tp": 114,
+        "fp": 571,
+        "tn": 287,
+        "fn": 10,
+        "tpr_recall": 0.9194,
+        "fpr": 0.6655,
+        "precision": 0.1664,
+        "f1": 0.2818,
+        "alert_rate": 0.6976
+      },
+      "c0_guardrail_rescues": 10
+    },
+    "Foothill / Scrub (2,000-2,400 m)": {
+      "n_samples": 1476,
+      "n_fires": 36,
+      "n_non_fires": 1440,
+      "base_fire_rate": 0.0244,
+      "mlp_mean_prob": 0.0539,
+      "svc_mean_prob": 0.0237,
+      "mlp_brier": 0.0287,
+      "svc_brier": 0.023,
+      "mlp_roc_auc": 0.8839,
+      "svc_roc_auc": 0.7528,
+      "mlp_stage2_red": {
+        "tp": 11,
+        "fp": 17,
+        "tn": 1423,
+        "fn": 25,
+        "tpr_recall": 0.3056,
+        "fpr": 0.0118,
+        "precision": 0.3929,
+        "f1": 0.3438,
+        "alert_rate": 0.019
+      },
+      "svc_screening": {
+        "tp": 8,
+        "fp": 60,
+        "tn": 1380,
+        "fn": 28,
+        "tpr_recall": 0.2222,
+        "fpr": 0.0417,
+        "precision": 0.1176,
+        "f1": 0.1538,
+        "alert_rate": 0.0461
+      },
+      "two_tier_combined": {
+        "tp": 13,
+        "fp": 79,
+        "tn": 1361,
+        "fn": 23,
+        "tpr_recall": 0.3611,
+        "fpr": 0.0549,
+        "precision": 0.1413,
+        "f1": 0.2031,
+        "alert_rate": 0.0623
+      },
+      "c0_guardrail_rescues": 2
+    },
+    "Sierra Fria Highland (>=2,400 m)": {
+      "n_samples": 1197,
+      "n_fires": 15,
+      "n_non_fires": 1182,
+      "base_fire_rate": 0.0125,
+      "mlp_mean_prob": 0.0272,
+      "svc_mean_prob": 0.0071,
+      "mlp_brier": 0.0152,
+      "svc_brier": 0.012,
+      "mlp_roc_auc": 0.9575,
+      "svc_roc_auc": 0.9336,
+      "mlp_stage2_red": {
+        "tp": 7,
+        "fp": 16,
+        "tn": 1166,
+        "fn": 8,
+        "tpr_recall": 0.4667,
+        "fpr": 0.0135,
+        "precision": 0.3043,
+        "f1": 0.3684,
+        "alert_rate": 0.0192
+      },
+      "svc_screening": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1182,
+        "fn": 14,
+        "tpr_recall": 0.0667,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.125,
+        "alert_rate": 0.0008
+      },
+      "two_tier_combined": {
+        "tp": 8,
+        "fp": 18,
+        "tn": 1164,
+        "fn": 7,
+        "tpr_recall": 0.5333,
+        "fpr": 0.0152,
+        "precision": 0.3077,
+        "f1": 0.3902,
+        "alert_rate": 0.0217
+      },
+      "c0_guardrail_rescues": 1
+    }
+  },
+  "spatial_sampling_audit": {
+    "n_monitoring_nodes": 25,
+    "aguascalientes_area_km2": 5616.0,
+    "approx_area_per_node_km2": 224.6,
+    "total_historical_ignitions_2023_2024": 876,
+    "top3_nodes": [
+      {
+        "voxel_id": "AGS_V19",
+        "fires": 285,
+        "fire_share_pct": 32.534246575342465,
+        "fuel_type": "Pastizal Inducido"
+      },
+      {
+        "voxel_id": "AGS_V09",
+        "fires": 129,
+        "fire_share_pct": 14.726027397260275,
+        "fuel_type": "Pastizal Inducido"
+      },
+      {
+        "voxel_id": "AGS_V14",
+        "fires": 98,
+        "fire_share_pct": 11.187214611872145,
+        "fuel_type": "Pastizal Inducido"
+      }
+    ],
+    "top3_fire_share_pct": 58.45,
+    "top5_fire_share_pct": 73.74,
+    "zero_fire_nodes_count": 5,
+    "zero_fire_node_ids": [
+      "AGS_V12",
+      "AGS_V16",
+      "AGS_V21",
+      "AGS_V22",
+      "AGS_V23"
+    ],
+    "spatial_gini_concentration": 0.7005
+  },
+  "interannual_drift_psi": {
+    "baseline_year": 2023,
+    "comparison_year": 2024,
+    "n_2023": 9125,
+    "n_2024": 9150,
+    "fire_rate_2023_pct": 5.863,
+    "fire_rate_2024_pct": 3.727,
+    "feature_psi": {
+      "dist_agri_m": {
+        "psi_2023_vs_2024": 0.0,
+        "mean_2023": 1602.8,
+        "mean_2024": 1602.8,
+        "status": "Stable (<0.10)"
+      },
+      "dist_roads_m": {
+        "psi_2023_vs_2024": 0.0,
+        "mean_2023": 677.2,
+        "mean_2024": 677.2,
+        "status": "Stable (<0.10)"
+      },
+      "temp_2m_max_c": {
+        "psi_2023_vs_2024": 0.0694,
+        "mean_2023": 23.7335,
+        "mean_2024": 23.7505,
+        "status": "Stable (<0.10)"
+      },
+      "rh_2m_min_pct": {
+        "psi_2023_vs_2024": 0.1012,
+        "mean_2023": 28.274,
+        "mean_2024": 29.7869,
+        "status": "Moderate Shift (0.10-0.25)"
+      },
+      "soil_moist_mean": {
+        "psi_2023_vs_2024": 0.4983,
+        "mean_2023": 0.2345,
+        "mean_2024": 0.2422,
+        "status": "Significant Drift (>=0.25)"
+      },
+      "vpd_max_kpa": {
+        "psi_2023_vs_2024": 0.093,
+        "mean_2023": 1.9287,
+        "mean_2024": 1.893,
+        "status": "Stable (<0.10)"
+      },
+      "ndmi": {
+        "psi_2023_vs_2024": 0.0902,
+        "mean_2023": 0.1289,
+        "mean_2024": 0.1301,
+        "status": "Stable (<0.10)"
+      },
+      "slope_deg": {
+        "psi_2023_vs_2024": 0.0,
+        "mean_2023": 16.34,
+        "mean_2024": 16.34,
+        "status": "Stable (<0.10)"
+      },
+      "elevation_m": {
+        "psi_2023_vs_2024": 0.0,
+        "mean_2023": 2261.0,
+        "mean_2024": 2261.0,
+        "status": "Stable (<0.10)"
+      },
+      "vpd_72h_max_kpa": {
+        "psi_2023_vs_2024": 0.3768,
+        "mean_2023": 2.1223,
+        "mean_2024": 2.0752,
+        "status": "Significant Drift (>=0.25)"
+      },
+      "precip_72h_sum_mm": {
+        "psi_2023_vs_2024": 0.0938,
+        "mean_2023": 3.5507,
+        "mean_2024": 5.7598,
+        "status": "Stable (<0.10)"
+      },
+      "days_since_rain": {
+        "psi_2023_vs_2024": 0.2935,
+        "mean_2023": 11.3808,
+        "mean_2024": 21.6585,
+        "status": "Significant Drift (>=0.25)"
+      }
+    },
+    "predicted_prob_psi": 0.0252,
+    "max_feature_psi": 0.4983,
+    "max_drift_feature": "soil_moist_mean",
+    "n_features_moderate_shift": 1,
+    "n_features_significant_drift": 3
+  },
+  "cryptographic_integrity_manifest": [
+    {
+      "artifact": "models/mlp_ann_model.pkl",
+      "size_kb": 147.22,
+      "sha256": "1a0ddc27ffc57c65edbb6c3ca3233fa3634ba3bf640ec6c4df1041ee6c0dfbc7",
+      "docker_mount_mode": "read-only (:ro)"
+    },
+    {
+      "artifact": "models/svm_rbf_model.pkl",
+      "size_kb": 1200.3,
+      "sha256": "c52fc2dda269f04ccd81f3361cc4eaab9d170ab74a12f6efc6388a7cee403b76",
+      "docker_mount_mode": "read-only (:ro)"
+    },
+    {
+      "artifact": "models/naive_bayes_model.pkl",
+      "size_kb": 5.03,
+      "sha256": "05543c190a3ac301b2314424b968b1876a2c33154fb517fed8a0e74a141fda49",
+      "docker_mount_mode": "read-only (:ro)"
+    },
+    {
+      "artifact": "models/kmeans_segmentation_model.pkl",
+      "size_kb": 146.87,
+      "sha256": "68ca0871ce542421619668b41e2466d7b44437d23acf0156ae34d1fe8f2d0f42",
+      "docker_mount_mode": "read-only (:ro)"
+    },
+    {
+      "artifact": "models/deep_dnn_model.pt",
+      "size_kb": 200.89,
+      "sha256": "ab3873d762a582dbcf21b933e2b969d73fbcea9dcfd627df918570ebc37fb2b1",
+      "docker_mount_mode": "read-only (:ro)"
+    },
+    {
+      "artifact": "models/temporal_1d_cnn_model.pt",
+      "size_kb": 97.06,
+      "sha256": "2eb350b696f27cd142f9271247447f9293beea9226ce35d28108efb551e1c019",
+      "docker_mount_mode": "read-only (:ro)"
+    },
+    {
+      "artifact": "data/processed/terra_fire_spatiotemporal_matrix_v1.parquet",
+      "size_kb": 306.15,
+      "sha256": "b97b94d42164225b15f200b80f393f5201b21bee0d95d8bc505594fbfd0584d6",
+      "docker_mount_mode": "read-only (:ro)"
+    }
+  ],
+  "pilot_cohort_equity": {
+    "cohorts": {
+      "CONAFOR / Civil Protection Tactical Dispatcher": {
+        "n": 4,
+        "sus_mean": 90.62,
+        "tcr_pct": 100.0,
+        "avg_time_sec": 37.75,
+        "xai_clarity": 4.62,
+        "adoption_intent": 4.65
+      },
+      "Community Fire Brigade Leader": {
+        "n": 4,
+        "sus_mean": 80.62,
+        "tcr_pct": 95.0,
+        "avg_time_sec": 52.93,
+        "xai_clarity": 4.45,
+        "adoption_intent": 4.45
+      },
+      "Rural Agricultural Producer / Ejidatario": {
+        "n": 4,
+        "sus_mean": 70.0,
+        "tcr_pct": 85.0,
+        "avg_time_sec": 71.28,
+        "xai_clarity": 4.23,
+        "adoption_intent": 3.97
+      }
+    },
+    "sus_equity_gap_dispatcher_vs_rural": 20.62
+  },
+  "risk_register": {
+    "risks": [
+      {
+        "id": "R01",
+        "category": "Algorithmic",
+        "risk": "Class Imbalance & VIIRS Detection Bias (4.79% base rate; cloud/canopy masking)",
+        "pre_L": 4,
+        "pre_I": 5,
+        "post_L": 2,
+        "post_I": 3,
+        "mitigation": "Dual-threshold gate (SVC tau_sens=0.0977 + MLP tau*=0.615), Cluster 0 winter cured-biomass guardrail, and Sentinel-1 C-SAR all-weather moisture fusion in TRL 7.",
+        "pre_score": 20,
+        "post_score": 6,
+        "reduction_pct": 70.0
+      },
+      {
+        "id": "R02",
+        "category": "Algorithmic",
+        "risk": "Spatial Sampling Discretization (25 discrete nodes / 224.6 km^2 per node)",
+        "pre_L": 4,
+        "pre_I": 4,
+        "post_L": 2,
+        "post_I": 2,
+        "mitigation": "509-point IDW continuous interpolation + adiabatic lapse-rate downscaling (-6.5 C/km); expand to H3 Res-8 grid with human verification of boundary parcels.",
+        "pre_score": 16,
+        "post_score": 4,
+        "reduction_pct": 75.0
+      },
+      {
+        "id": "R03",
+        "category": "Algorithmic",
+        "risk": "Ecological Regime Disparity (Higher valley FPR in C2/C0 vs. sparse C1 ignitions)",
+        "pre_L": 4,
+        "pre_I": 4,
+        "post_L": 2,
+        "post_I": 2,
+        "mitigation": "Regime-specific alert semantics (Stage 1 PTZ/NOM-015 watch vs. Stage 2 dispatch), quarterly subgroup fairness audits (EOD & Delta_FPR), and Cluster 1 MLP-SVC divergence flag.",
+        "pre_score": 16,
+        "post_score": 4,
+        "reduction_pct": 75.0
+      },
+      {
+        "id": "R04",
+        "category": "Ethical",
+        "risk": "Automation Bias & Over-Reliance on Algorithmic Scores by Dispatchers",
+        "pre_L": 4,
+        "pre_I": 5,
+        "post_L": 1,
+        "post_I": 3,
+        "mitigation": "Strict Human-in-the-Loop (HITL) policy: zero autonomous dispatch or enforcement; mandatory plain-Spanish SHAP/LIME driver inspection and physical/PTZ verification.",
+        "pre_score": 20,
+        "post_score": 3,
+        "reduction_pct": 85.0
+      },
+      {
+        "id": "R05",
+        "category": "Ethical",
+        "risk": "Rural Stigmatization & Punitive Surveillance Fear (Ejidatarios, pilot P12)",
+        "pre_L": 4,
+        "pre_I": 4,
+        "post_L": 1,
+        "post_I": 2,
+        "mitigation": "Non-Punitive Ejidal Data Charter, zero-PII anonymous producer lookup mode, aggregated voxel-level logs (no farmer ID/GPS), and co-governance with Comisariados Ejidales.",
+        "pre_score": 16,
+        "post_score": 2,
+        "reduction_pct": 87.5
+      },
+      {
+        "id": "R06",
+        "category": "Cybersecurity",
+        "risk": "Unauthenticated API Endpoints, Plaintext HTTP & Default Dev Credentials",
+        "pre_L": 5,
+        "pre_I": 5,
+        "post_L": 1,
+        "post_I": 3,
+        "mitigation": "Mandatory pre-deployment gate: TLS 1.3 reverse proxy (Nginx/Traefik), OAuth2/JWT RBAC (Dispatcher, Brigade, Auditor, Anonymous Rural), and secret-vault env injection.",
+        "pre_score": 25,
+        "post_score": 3,
+        "reduction_pct": 88.0
+      },
+      {
+        "id": "R07",
+        "category": "Cybersecurity",
+        "risk": "Model Artifact Tampering & Pickle Deserialization Vulnerability (.pkl)",
+        "pre_L": 3,
+        "pre_I": 5,
+        "post_L": 1,
+        "post_I": 2,
+        "mitigation": "Read-only (:ro) container volume mounts, mandatory SHA-256 startup hash verification (manifest generated), and migration from pickle to ONNX/safetensors before TRL 7.",
+        "pre_score": 15,
+        "post_score": 2,
+        "reduction_pct": 86.7
+      },
+      {
+        "id": "R08",
+        "category": "Algorithmic",
+        "risk": "Inter-Annual Climate & ENSO Distribution Drift (PSI >= 0.25 on rainfall/VPD)",
+        "pre_L": 4,
+        "pre_I": 4,
+        "post_L": 2,
+        "post_I": 2,
+        "mitigation": "Automated monthly PSI & Brier drift monitoring, multi-year 2015-2025 retraining cadence, and kill-switch fallback to SPPIF + Tetens VPD deterministic rules if PSI > 0.25.",
+        "pre_score": 16,
+        "post_score": 4,
+        "reduction_pct": 75.0
+      },
+      {
+        "id": "R09",
+        "category": "Inclusion",
+        "risk": "Rural Digital Divide & Zero-Signal Mountain Connectivity Drop (SUS gap 20.6 pts)",
+        "pre_L": 5,
+        "pre_I": 4,
+        "post_L": 2,
+        "post_I": 2,
+        "mitigation": "Offline MBTiles/PWA caching for Sierra Fria brigades (P05), simplified Modo Productor Rural + WhatsApp/SMS NOM-015 traffic-light alerts, and audio Spanish readouts.",
+        "pre_score": 20,
+        "post_score": 4,
+        "reduction_pct": 80.0
+      },
+      {
+        "id": "R10",
+        "category": "Sustainability",
+        "risk": "Operational Maintenance & Cloud/Edge Compute Cost Creep",
+        "pre_L": 3,
+        "pre_I": 3,
+        "post_L": 1,
+        "post_I": 2,
+        "mitigation": "Ultra-lightweight CPU inference (MLP 2,945 params / 147 KB; 1D-CNN 97 KB; <37 ms E2E; zero GPU required), automated open Copernicus ingestion, and UTR-CONAFOR annual stewardship.",
+        "pre_score": 9,
+        "post_score": 2,
+        "reduction_pct": 77.8
+      }
+    ],
+    "mean_pre_mitigation_score": 17.3,
+    "mean_post_mitigation_score": 3.4,
+    "overall_risk_reduction_pct": 80.3
+  },
+  "responsible_ai_readiness_scorecard": {
+    "dimensions": [
+      {
+        "criterion": "Ethics Readiness",
+        "weight": 0.2,
+        "current_score": 88.0,
+        "target_gate": 80.0,
+        "post_condition_score": 94.0,
+        "status": "PASS",
+        "evidence": "Zero-PII environmental telemetry, Non-Punitive Ejidal Charter, quantitative Cluster 0-3 fairness audit, strict HITL non-punitive NOM-015 workflow."
+      },
+      {
+        "criterion": "Governance Readiness",
+        "weight": 0.25,
+        "current_score": 87.5,
+        "target_gate": 80.0,
+        "post_condition_score": 95.0,
+        "status": "PASS",
+        "evidence": "NIST AI RMF 4-pillar architecture, HITL/HOTL CONAFOR role matrix, immutable PostgreSQL risk_assessments & xai_audit_logs (79/79 ACID), PSI drift & kill-switch SOP."
+      },
+      {
+        "criterion": "Compliance Readiness",
+        "weight": 0.2,
+        "current_score": 86.0,
+        "target_gate": 80.0,
+        "post_condition_score": 94.0,
+        "status": "PASS",
+        "evidence": "Mapped to OECD AI, UNESCO Ethics, NIST AI RMF 1.0, ISO/IEC 23894:2023, NOM-015-SEMARNAT/AGRICULTURA-2023, LGDFS, LFPDPPP/LGPDPPSO & Apache 2.0/MIT/Copernicus open IP."
+      },
+      {
+        "criterion": "Security Readiness",
+        "weight": 0.2,
+        "current_score": 72.0,
+        "target_gate": 80.0,
+        "post_condition_score": 93.0,
+        "status": "CONDITIONAL (PRE-DEPLOY GATE)",
+        "evidence": "Read-only (:ro) mounts & isolated terrafire_net verified, SHA-256 manifest computed; requires JWT RBAC, TLS 1.3 encryption, secret manager & ONNX/safetensors before statewide rollout."
+      },
+      {
+        "criterion": "Transparency Readiness",
+        "weight": 0.15,
+        "current_score": 93.5,
+        "target_gate": 80.0,
+        "post_condition_score": 96.0,
+        "status": "STRONG PASS",
+        "evidence": "KernelSHAP additivity error <=2.22e-16, SHAP-LIME Spearman rho=0.9091, grouped spatial attribution guardrail, plain-Spanish Aguascalientes heatmap cards (XAI Clarity 4.43/5.0)."
+      }
+    ],
+    "weighted_governance_readiness_score": 85.1,
+    "weighted_post_condition_score": 94.35,
+    "full_rollout_gate_per_dimension": 80.0,
+    "classification": "CONDITIONALLY READY",
+    "classification_justification": "Weighted Governance Readiness Score G_score = 85.10% exceeds the 80.0% composite threshold with strong Ethics (88.0%), Governance (87.5%), Compliance (86.0%), and Transparency (93.5%) readiness, while Security Readiness (72.0%) remains below the mandatory 80.0% state-wide production gate pending 4 bounded pre-deployment controls: (1) TLS 1.3 + OAuth2/JWT RBAC on FastAPI Gateway, (2) automated SHA-256 model integrity verification & ONNX/safetensors migration, (3) automated monthly PSI drift monitoring & kill-switch daemon, and (4) offline MBTiles/PWA + anonymous Modo Productor Rural / WhatsApp NOM-015 advisory delivery."
+  }
+}
