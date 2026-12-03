@@ -1,5 +1,5 @@
 # 🔥 TERRA-FIRE: Predictive Wildfire Intelligence Engine
-## 🚀 TRL 6 Pilot-Validated Smart Solution Prototype & Activities 3–10 Full Data Science Pipeline
+## 🚀 TRL 6 Pilot-Validated & Responsible AI Governance Assessed Platform (Activities 3–10 + TRL 5–6 + RAI)
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12--slim-blue.svg)](https://www.python.org/downloads/)
 [![Docker-Compose](https://img.shields.io/badge/docker--compose-5%20Microservices-2496ED.svg)](containers/docker-compose.yml)
@@ -9,9 +9,10 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C.svg)](https://pytorch.org/)
 [![Explainability-Ready](https://img.shields.io/badge/explainability-EXPLAINABLE%20AND%20READY-brightgreen.svg)]()
 [![TRL-6](https://img.shields.io/badge/TRL--6-CONDITIONALLY%20READY%20(89.33%25)-8B1A1A.svg)](pilot/pilot_results.md)
+[![Responsible-AI](https://img.shields.io/badge/Responsible%20AI-CONDITIONALLY%20READY%20(85.10%25)-0F766E.svg)](governance/responsible_ai_report.md)
 
 > **Institution:** Universidad Tecnológica El Retoño (UTR)  
-> **Courses:** Data Science & Integrative Project III (`LITD9A`) — Sep–Dec 2026  
+> **Courses:** Data Science, Integrative Project III & Disruptive Technologies (`LITD9A`) — Sep–Dec 2026  
 > **Professor:** Dr. Sergio Valadez Godínez  
 > **Authors:** Angel Emilio Gutierrez Lozano (ID: 4341) & Emiliano Betanzos Valtierra (ID: 4795)  
 > **Repository:** [https://github.com/AngelGTZ28/TERRA-FIRE](https://github.com/AngelGTZ28/TERRA-FIRE)
@@ -32,6 +33,7 @@ This repository houses:
 8. **Activity 10 (Explainable AI Workshop):** Strictly read-only post-hoc model explainability (**zero retraining / zero hyperparameter changes**) explaining the frozen Activity 7 **`MLPClassifier (64×32 ReLU, 12D)`** (`models/mlp_ann_model.pkl`, $\text{Test ROC-AUC} = 0.9049$) via **Global & Local KernelSHAP** ($K = 50$ `shap.kmeans`, $N_{\text{SHAP}} = 300$, max additivity error $= 2.16 \times 10^{-15}$) and **Local LIME** (`LimeTabularExplainer` across 4 representative/critical TP, TN, FP, FN cases + $N = 60$ consistency audit, **SHAP vs. LIME Spearman $\rho = 0.9091, p = 4.19 \times 10^{-5}$**), regime-conditioned trust audit across Clusters 0–3, dashboards `fig41`–`fig44`, executed notebook `Work/explainable_ai_workshop.ipynb`, and native OMML Word report `Work/Activity 10. Explainable AI Workshop.docx` (**`EXPLAINABLE AND READY`**).
 9. **Integrative Project III — Activity 5 (Smart Solution Prototype — TRL 5):** Decoupled **5-container Docker Compose microservices platform** (`frontend:8501` upgraded to single-screen **PyDeck WebGL Aguascalientes Tactical Geospatial Heatmap UI**, `backend:8000`, `prediction:8001`, `explainability:8002`, `database:5432` on `terrafire_net`) loading frozen validated models read-only (`:ro`) with zero retraining. Delivers 48–72h MLP + SVC screening, PCA 3D + K-Means Cluster 0–3 badges, real-time KernelSHAP/LIME waterfalls ($\varepsilon_{\text{add}} \le 1.11 \times 10^{-16}$), bilingual ES/EN **NOM-015** operational narratives, Activity 10 Cluster 0 winter guardrail escalation, PostgreSQL 16 audit persistence, technical docs (`docs/`), 300 DPI dashboards (`fig45`–`fig48`), native OMML Word deliverable `Work/Activity 5. Smart Solution Prototype.docx`, and **`READY FOR TRL 6 PILOT`** classification ($93.5\%$ readiness score).
 10. **Integrative Project III — Activity 6 (Pilot Validation Challenge — TRL 6 Demonstrated):** End-to-end operational, HCI usability, XAI trust, and TAM adoption pilot validation (`src/pilot_validation_runner.py`, `random_state = 42`) operating read-only across all **25 Aguascalientes & Sierra Fría monitoring nodes (`AGS_VOX_01`–`AGS_VOX_25`)** and **5 representative workflows (`T1`–`T5`)**: `79` live API transactions (`100.0%` HTTP 200, mean $L_{\text{pilot}} = 30.70\text{ ms}$, 509-point IDW heatmap in `2.52–3.56 ms`, max SHAP additivity error `2.22e-16`, `25/25` Monsoon negative-control specificity, `PASS` PostgreSQL 16 ACID audit) + $N = 12$ structured stakeholder pilot (`pilot/user_feedback.csv`: **SUS $= 80.42 \pm 10.05$** [$\alpha = 0.9068$], **TCR $= 93.33\%$**, **PU $= 4.52/5.0$**, **PEOU $= 4.19/5.0$**, **XAI Clarity $= 4.43/5.0$**, **Adoption Intent $= 4.36/5.0$**, **`91.7%` Tactical Heatmap UI preference**). Delivers `pilot/` suite (`pilot_plan.md`, `user_feedback.csv`, `pilot_results.md`, `adoption_analysis.md`), 300 DPI figures (`fig49`–`fig52`), native OMML Word report `Work/Activity 6. Pilot Validation Challenge.docx`, and **`CONDITIONALLY READY`** TRL 6 classification (**$89.33\%$ Weighted TRL 6 Readiness Index**).
+11. **Disruptive Technologies — Activity 5 (Responsible AI Governance Challenge):** Comprehensive Responsible Deployment Assessment (`src/governance_audit_runner.py`, `random_state = 42`, zero retraining) grounded in **OECD AI Principles (2019/2024)**, **UNESCO AI Ethics (2021)**, **NIST AI RMF 1.0**, **ISO/IEC 23894:2023**, **ISO/IEC 27001:2022**, **LFPDPPP/LGPDPPSO**, **LGDFS**, and **NOM-015-SEMARNAT/AGRICULTURA-2023**. Evaluates subgroup fairness across Clusters 0–3 (Two-Tier C2 Recall `83.33%`, C0 Recall `80.30%` with `13` winter rescues, C1 FPR `0.95%`, Valley EOD `31.33 pp`), 25-node spatial Gini (`0.7005`), 2023$\to$2024 ENSO PSI climate drift (`soil_moist_mean = 0.498`), SHA-256 cryptographic artifact manifest, 10-risk register (`-80.3%` mean severity reduction from `17.30` $\to$ `3.40`), and HITL/Kill-Switch governance architecture. Delivers `governance/`, `references/`, `models/activity5_governance_summary.json`, 300 DPI figures (`fig53`–`fig56`), native OMML Word report `Work/Activity 5. Responsible AI Governance Challenge.docx` (`232` `<m:oMath>` equations, `0` `$` leaks), synchronized Obsidian Knowledge Vault (`TerraFire_vault/`), and **`CONDITIONALLY READY`** classification (**$G_{\text{score}} = 85.10\%$**).
 
 ---
 
@@ -84,6 +86,14 @@ TERRA-FIRE/
 │   └── init.sql                         # monitoring_nodes (25 seeded), risk_assessments, xai_audit_logs
 ├── containers/
 │   └── docker-compose.yml               # 5-service orchestration on terrafire_net + :ro mounts
+├── governance/                          # Activity 5: Responsible AI Governance Suite
+│   ├── ethics_assessment.md             # Ethical review (Fairness, XAI, Zero-PII, Open IP, NOM-015)
+│   ├── compliance_assessment.md         # OECD, UNESCO, NIST AI RMF, ISO 23894/27001, MX Law map
+│   ├── risk_register.md                 # Subgroup EOD/FPR, PSI drift & R01-R10 risk register (-80.3%)
+│   ├── governance_framework.md          # HITL/HOTL roles, PostgreSQL audit, PSI & Kill-Switch SOP
+│   └── responsible_ai_report.md         # Executive governance report (G_score = 85.10% CONDITIONAL)
+├── references/
+│   └── governance_standards_bibliography.md # Annotated APA 7th ethics, security & legal bibliography
 ├── pilot/                               # Activity 6: Official TRL 6 Pilot Validation Suite
 │   ├── pilot_plan.md                    # Phase 1 execution plan, 5 tasks (T1–T5) & TRL 6 thresholds
 │   ├── user_feedback.csv                # Deterministic N=12 x 18-col SUS/TAM/usability dataset
@@ -102,23 +112,25 @@ TERRA-FIRE/
 │   ├── kmeans_segmentation_model.pkl, deep_dnn_model.pt, temporal_1d_cnn_model.pt
 │   ├── activity7_metrics_summary.json ... activity10_xai_summary.json
 │   ├── activity5_prototype_demo_results.json
-│   └── activity6_pilot_summary.json     # Deterministic TRL 6 pilot telemetry & scorecard summary
+│   ├── activity6_pilot_summary.json     # Deterministic TRL 6 pilot telemetry & scorecard summary
+│   └── activity5_governance_summary.json # Fairness, PSI drift, SHA-256 manifest & G_score JSON
 ├── metadata/                            # Audit registries, cleaning logs, and validation matrices
 ├── notebooks/                           # Executable analytical notebooks (Activities 3–10)
-├── reports/                             # Publication-grade reports & 52 figures (fig01–fig52)
+├── reports/                             # Publication-grade reports & 56 figures (fig01–fig56)
 │   ├── Activity 5. Smart Solution Prototype.md & Activity 6. Pilot Validation Challenge.md
-│   ├── Activity 5. Code and Architecture Explanation.md & Activity 6. Code and Pilot Explanation.md
-│   └── figures/                         # fig01–fig44 (Act. 4–10) + fig45–fig48 (TRL 5) + fig49–fig52 (TRL 6)
+│   ├── Activity 5. Responsible AI Governance Challenge.md & Code and Governance Explanation.md
+│   └── figures/                         # fig01–fig44 (Act. 4–10) + fig45–fig52 (TRL 5–6) + fig53–fig56 (RAI)
 ├── src/                                 # Modular Python packages & OMML DOCX builders
-│   ├── prototype_demo_runner.py         # TRL 5 4-scenario demonstration & figure generator
-│   ├── build_activity5_docx.py          # Activity 5 Native Word (.docx) OMML Equation Builder
-│   ├── pilot_validation_runner.py       # TRL 6 25-node pilot runner, SUS/TAM stats & fig49–fig52
-│   └── build_activity6_docx.py          # Activity 6 Native Word (.docx) OMML Equation Builder
+│   ├── prototype_demo_runner.py & build_activity5_docx.py
+│   ├── pilot_validation_runner.py & build_activity6_docx.py
+│   ├── governance_audit_runner.py       # Read-only fairness/PSI/SHA-256/risk runner & fig53–fig56
+│   └── build_activity5_governance_docx.py # Activity 5 Responsible AI Native OMML Word (.docx) Builder
 ├── Work/                                # Official Deliverable Reports, Native DOCX & Figures
 │   ├── Activity 5. Smart Solution Prototype.md & .docx
 │   ├── Activity 6. Pilot Validation Challenge.md & .docx
-│   ├── Activity 6. Code and Pilot Explanation.md & pilot_validation_runner.py
-│   └── figures/                         # Synchronized 300 DPI Figures (fig01 - fig52)
+│   ├── Activity 5. Responsible AI Governance Challenge.md & .docx (232 <m:oMath>, 0 '$' leaks)
+│   ├── Activity 5. Code and Governance Explanation.md & governance_audit_runner.py
+│   └── figures/                         # Synchronized 300 DPI Figures (fig01 - fig56)
 ├── .gitignore
 ├── gemini.md                            # Master project memory, system architecture, and context
 ├── README.md                            # Comprehensive project documentation
@@ -156,6 +168,10 @@ python src/build_activity5_docx.py
 # Run TRL 6 Pilot Validation Runner (Activity 6: 25 nodes, N=12 SUS/TAM, fig49–fig52) & rebuild OMML DOCX
 python src/pilot_validation_runner.py
 python src/build_activity6_docx.py
+
+# Run Responsible AI Governance Audit (Activity 5: Fairness, PSI Drift, SHA-256, Risk Register, fig53–fig56) & rebuild OMML DOCX
+python src/governance_audit_runner.py
+python src/build_activity5_governance_docx.py
 ```
 
 ### Installation & Execution
@@ -238,7 +254,8 @@ jupyter lab Work/explainable_ai_workshop.ipynb
 8. **Activity 10 (Completed):** Explainable AI Workshop — Strictly read-only post-hoc SHAP & LIME audit of frozen Activity 7 `MLPClassifier (64×32, 12D)` (max additivity error $= 2.16 \times 10^{-15}$, Global SHAP vs. LIME Spearman $\rho = 0.9091$, 4-case TP/TN/FP/FN LIME audit, regime-conditioned trust heatmap across Clusters 0–3, dashboards `fig41`–`fig44`, executed notebook, and native OMML Word report in `Work/`, **`EXPLAINABLE AND READY`**).
 9. **Integrative Project III — Activity 5 (Completed — TRL 5):** Smart Solution Prototype — Integrated 5-container Docker Compose microservices stack (`frontend:8501` upgraded with PyDeck WebGL Aguascalientes Tactical Heatmap UI, `backend:8000`, `prediction:8001`, `explainability:8002`, `database:5432` on `terrafire_net`), zero-retraining read-only model mounts, real-time KernelSHAP/LIME + bilingual NOM-015 guidance, Cluster 0 winter guardrail, PostgreSQL audit persistence, `docs/` engineering specs, `fig45`–`fig48`, and native OMML Word report (**`READY FOR TRL 6 PILOT`**, $93.5\%$ TRL 5 score).
 10. **Integrative Project III — Activity 6 (Completed — TRL 6 Demonstrated):** Pilot Validation Challenge — Full 25-node Aguascalientes pilot (`79` live API calls, `100.0%` HTTP 200, $30.70\text{ ms}$ mean latency, 509-point IDW heatmap in `2.52–3.56 ms`, SHAP additivity error $\le 2.22 \times 10^{-16}$, `25/25` Monsoon negative-control specificity, `PASS` PostgreSQL 16 ACID audit) + $N = 12$ structured stakeholder evaluation (**SUS $= 80.42 \pm 10.05$** [$\alpha = 0.9068$], **TCR $= 93.33\%$**, **PU $= 4.52/5.0$**, **PEOU $= 4.19/5.0$**, **Adoption Intent $= 4.36/5.0$**, **`91.7%` Heatmap UI preference**), `pilot/` artifacts, `fig49`–`fig52`, and native OMML Word deliverable (**`CONDITIONALLY READY`**, **$89.33\%$ Weighted TRL 6 Readiness Index**).
-11. **Next Gate (TRL 7 Operational Production Hardening):** 6-week sprint delivering offline MBTiles/PWA basemap caching for Sierra Fría, TLS 1.3 + JWT RBAC with anonymous rural lookup, automated 06:00 CST ERA5-Land/CONAGUA ingestion + Activity 9 `TemporalWildfire1DCNN` endpoint + Cluster 1 MLP–SVC epistemic divergence review flag, and 2027 dry-season field trials.
+11. **Disruptive Technologies — Activity 5 (Completed — Responsible AI Governance Challenge):** Read-only fairness/bias audit across Clusters 0–3 & elevation strata, 2023$\to$2024 PSI climate drift (`soil_moist_mean = 0.498`), SHA-256 integrity manifest, 10-risk ISO/IEC 23894 register (`-80.3%` severity reduction), NIST AI RMF 4-pillar HITL/Kill-Switch governance framework, `governance/` & `references/` suites, `fig53`–`fig56`, Obsidian Knowledge Vault (`TerraFire_vault/`) full synchronization, and native OMML Word report (**`CONDITIONALLY READY`**, **$G_{\text{score}} = 85.10\%$**, projected `94.30%` post-conditions C1–C4).
+12. **Next Gate (TRL 7 Operational Production Hardening):** 6-week sprint delivering Conditions C1–C4 (TLS 1.3 + JWT RBAC, SHA-256 boot verification + ONNX/`skops`, automated monthly PSI drift + SPPIF/Tetens Kill-Switch, offline MBTiles/PWA basemap caching for Sierra Fría + anonymous *Modo Productor Rural* / WhatsApp NOM-015 alerts) and 2027 dry-season field trials.
 
 ---
 

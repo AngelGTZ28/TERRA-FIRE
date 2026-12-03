@@ -1,8 +1,7 @@
 # ==============================================================================
 # TERRA-FIRE: Predictive Wildfire Intelligence Engine
-# Activities 3–10: Data Engineering, Data Intelligence, Variable Impact,
-# Pattern Discovery, Machine Learning Challenge, Intelligent Segmentation Lab,
-# Deep Learning Innovation Lab & Explainable AI Workshop
+# Activities 3–10 (Data Science), Activities 5–6 (TRL 5–6 Prototype & Pilot),
+# and Activity 5 (Responsible AI Governance Challenge — Fairness, PSI & OMML)
 # Python 3.10+ compatible
 # ==============================================================================
 
@@ -40,7 +39,7 @@ seaborn>=0.13.0
 plotly>=5.20.0
 tqdm>=4.66.0
 
-# Native Academic Word Document & OMML Equation Generation (Activities 9–10 & Activities 5–6 TRL 5–6)
+# Native Academic Word Document & OMML Equation Generation (Act. 9–10, TRL 5–6 & Responsible AI Governance)
 python-docx>=1.1.2
 latex2mathml>=3.77.0
 mathml2omml>=0.0.2
