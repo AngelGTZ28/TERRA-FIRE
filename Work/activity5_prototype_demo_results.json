@@ -1,0 +1,1189 @@
+{
+  "activity": "Activity 5. Smart Solution Prototype",
+  "trl_status": "TRL 5 Validated -> READY FOR TRL 6 PILOT",
+  "engine_boot_ms": 617.2,
+  "docker_validation": {
+    "compose_file": "containers/docker-compose.yml",
+    "exists": true,
+    "cli_validated": true,
+    "services": [
+      "database",
+      "explainability",
+      "prediction",
+      "backend",
+      "frontend"
+    ],
+    "network": "terrafire_net",
+    "docker_version": "Docker version 28.3.0, build 38b7060",
+    "compose_version": "Docker Compose version v2.38.1-desktop.1",
+    "validation_note": "Validated via `docker compose config --services` (5 services: database, explainability, prediction, backend, frontend)."
+  },
+  "sql_audit_verification": {
+    "init_sql_path": "database/init.sql",
+    "tables_verified": {
+      "monitoring_nodes": true,
+      "risk_assessments": true,
+      "xai_audit_logs": true
+    },
+    "columns_verified": {
+      "assessment_id": true,
+      "created_at": true,
+      "voxel_id": true,
+      "telemetry_json": true,
+      "ignition_prob_mlp": true,
+      "screening_prob_svc": true,
+      "alert_tier": true,
+      "cluster_id": true,
+      "cluster_name": true,
+      "latency_ms": true
+    },
+    "seeded_monitoring_nodes": 25,
+    "audit_transactions_committed": 4,
+    "mean_tx_commit_ms": 0.036,
+    "per_tx_db_ms": [
+      0.06,
+      0.03,
+      0.033,
+      0.021
+    ],
+    "total_verification_ms": 0.747,
+    "integrity_status": "PASS"
+  },
+  "scenarios": [
+    {
+      "assessment_id": "00b82446-2ae3-4f6e-b6cf-30f5a671589f",
+      "created_at": "2026-11-27T15:50:23.921078+00:00",
+      "voxel_id": "AGS_VOX_08",
+      "dataset_voxel_id": "AGS_V08",
+      "telemetry": {
+        "dist_agri_m": 600.0,
+        "dist_roads_m": 210.0,
+        "temp_2m_max_c": 25.0975,
+        "rh_2m_min_pct": 53.0,
+        "soil_moist_mean": 0.3621,
+        "vpd_max_kpa": 1.1632,
+        "ndmi": 0.3607,
+        "slope_deg": 9.5,
+        "elevation_m": 1980.0,
+        "vpd_72h_max_kpa": 1.1632,
+        "precip_72h_sum_mm": 22.8,
+        "days_since_rain": 0.0
+      },
+      "prediction": {
+        "voxel_id": "AGS_VOX_08",
+        "dataset_voxel_id": "AGS_V08",
+        "ignition_prob_mlp": 0.010152,
+        "ignition_prob_mlp_pca3": 0.162609,
+        "screening_prob_svc": 0.03599,
+        "thresholds": {
+          "mlp_tau_opt": 0.615,
+          "svc_tau_sens": 0.0977,
+          "c0_advisory_guardrail": 0.35
+        },
+        "alert_tier": "STAGE 0: BASELINE WATCH",
+        "alert_stage": 0,
+        "alert_reason": "Both MLP (0.010 < 0.615) and SVC (0.036 < 0.0977) remain within baseline bounds.",
+        "pca_projection": {
+          "PC1": -2.3512,
+          "PC2": -2.8252,
+          "PC3": 1.1052,
+          "quadrant": "Quadrant III (Hydrated Agricultural Valley)"
+        },
+        "pyro_climatic_regime": {
+          "cluster_id": 3,
+          "cluster_name": "Cluster 3: Warm Monsoon Hydrated & Green-Up Valley",
+          "cluster_short_name": "C3: Monsoon Hydrated Valley"
+        },
+        "telemetry_diagnostics": {
+          "reported_vpd_kpa": 1.1632,
+          "tetens_vpd_reference_kpa": 1.4975
+        },
+        "model_metadata": {
+          "primary_classifier": "MLPClassifier (64x32 ReLU, 12D, Test ROC-AUC=0.9049)",
+          "screening_companion": "SVC (RBF, class_weight=balanced, Brier=0.0415)",
+          "segmentation_model": "KMeans (K*=4, 3D Orthogonal PCA, Silhouette=0.3039)"
+        },
+        "prediction_latency_ms": 2.146
+      },
+      "explainability": {
+        "voxel_id": "AGS_VOX_08",
+        "xai_method": "KernelSHAP+LIME",
+        "predicted_prob_mlp": 0.010152,
+        "expected_value_phi0": 0.153412,
+        "reconstructed_prob": 0.010152,
+        "additivity_error": 5.204e-18,
+        "grouped_spatial_shap": -0.091218,
+        "shap_attributions": {
+          "dist_agri_m": 0.078374,
+          "dist_roads_m": -0.169592,
+          "temp_2m_max_c": 0.029035,
+          "rh_2m_min_pct": -0.083006,
+          "soil_moist_mean": -0.047412,
+          "vpd_max_kpa": 0.040508,
+          "ndmi": -0.037818,
+          "slope_deg": 0.0,
+          "elevation_m": 0.057573,
+          "vpd_72h_max_kpa": 0.0,
+          "precip_72h_sum_mm": -0.028026,
+          "days_since_rain": 0.017104
+        },
+        "lime_attributions": {
+          "dist_agri_m": 0.071141,
+          "dist_roads_m": -0.123839,
+          "temp_2m_max_c": 0.011684,
+          "rh_2m_min_pct": -0.017748,
+          "soil_moist_mean": -0.027095,
+          "vpd_max_kpa": 0.005925,
+          "ndmi": 0.002855,
+          "slope_deg": 0.006463,
+          "elevation_m": -0.012144,
+          "vpd_72h_max_kpa": -0.003256,
+          "precip_72h_sum_mm": -0.045391,
+          "days_since_rain": 0.053612
+        },
+        "lime_local_r2": 0.3312,
+        "top_positive_drivers": [
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 600.0,
+            "formatted_value": "600 m",
+            "shap_value": 0.07837
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 1980.0,
+            "formatted_value": "1,980 m",
+            "shap_value": 0.05757
+          },
+          {
+            "feature": "vpd_max_kpa",
+            "label_en": "Peak Vapor Pressure Deficit",
+            "label_es": "Déficit de Presión de Vapor (VPD)",
+            "raw_value": 1.1632,
+            "formatted_value": "1.2 kPa",
+            "shap_value": 0.04051
+          },
+          {
+            "feature": "temp_2m_max_c",
+            "label_en": "Max Temperature (2m)",
+            "label_es": "Temperatura Máxima (2 m)",
+            "raw_value": 25.0975,
+            "formatted_value": "25.1 °C",
+            "shap_value": 0.02903
+          }
+        ],
+        "top_negative_drivers": [
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 210.0,
+            "formatted_value": "210 m",
+            "shap_value": -0.16959
+          },
+          {
+            "feature": "rh_2m_min_pct",
+            "label_en": "Min Relative Humidity",
+            "label_es": "Humedad Relativa Mínima",
+            "raw_value": 53.0,
+            "formatted_value": "53.0 %",
+            "shap_value": -0.08301
+          },
+          {
+            "feature": "soil_moist_mean",
+            "label_en": "Soil Moisture (0–7 cm)",
+            "label_es": "Humedad del Suelo (0–7 cm)",
+            "raw_value": 0.3621,
+            "formatted_value": "0.362 m³/m³",
+            "shap_value": -0.04741
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": 0.3607,
+            "formatted_value": "0.361 idx",
+            "shap_value": -0.03782
+          }
+        ],
+        "waterfall": [
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 210.0,
+            "formatted_value": "210 m",
+            "shap_value": -0.169592,
+            "lime_weight": -0.123839
+          },
+          {
+            "feature": "rh_2m_min_pct",
+            "label_en": "Min Relative Humidity",
+            "label_es": "Humedad Relativa Mínima",
+            "raw_value": 53.0,
+            "formatted_value": "53.0 %",
+            "shap_value": -0.083006,
+            "lime_weight": -0.017748
+          },
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 600.0,
+            "formatted_value": "600 m",
+            "shap_value": 0.078374,
+            "lime_weight": 0.071141
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 1980.0,
+            "formatted_value": "1,980 m",
+            "shap_value": 0.057573,
+            "lime_weight": -0.012144
+          },
+          {
+            "feature": "soil_moist_mean",
+            "label_en": "Soil Moisture (0–7 cm)",
+            "label_es": "Humedad del Suelo (0–7 cm)",
+            "raw_value": 0.3621,
+            "formatted_value": "0.362 m³/m³",
+            "shap_value": -0.047412,
+            "lime_weight": -0.027095
+          },
+          {
+            "feature": "vpd_max_kpa",
+            "label_en": "Peak Vapor Pressure Deficit",
+            "label_es": "Déficit de Presión de Vapor (VPD)",
+            "raw_value": 1.1632,
+            "formatted_value": "1.2 kPa",
+            "shap_value": 0.040508,
+            "lime_weight": 0.005925
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": 0.3607,
+            "formatted_value": "0.361 idx",
+            "shap_value": -0.037818,
+            "lime_weight": 0.002855
+          },
+          {
+            "feature": "temp_2m_max_c",
+            "label_en": "Max Temperature (2m)",
+            "label_es": "Temperatura Máxima (2 m)",
+            "raw_value": 25.0975,
+            "formatted_value": "25.1 °C",
+            "shap_value": 0.029035,
+            "lime_weight": 0.011684
+          },
+          {
+            "feature": "precip_72h_sum_mm",
+            "label_en": "72h Accumulated Precipitation",
+            "label_es": "Precipitación Acumulada (72 h)",
+            "raw_value": 22.8,
+            "formatted_value": "22.8 mm",
+            "shap_value": -0.028026,
+            "lime_weight": -0.045391
+          },
+          {
+            "feature": "days_since_rain",
+            "label_en": "Consecutive Dry Days",
+            "label_es": "Días Consecutivos sin Lluvia",
+            "raw_value": 0.0,
+            "formatted_value": "0 d",
+            "shap_value": 0.017104,
+            "lime_weight": 0.053612
+          },
+          {
+            "feature": "slope_deg",
+            "label_en": "Terrain Slope",
+            "label_es": "Pendiente del Terreno",
+            "raw_value": 9.5,
+            "formatted_value": "9.5 °",
+            "shap_value": 0.0,
+            "lime_weight": 0.006463
+          },
+          {
+            "feature": "vpd_72h_max_kpa",
+            "label_en": "72h Peak VPD",
+            "label_es": "VPD Máximo Acumulado (72 h)",
+            "raw_value": 1.1632,
+            "formatted_value": "1.2 kPa",
+            "shap_value": 0.0,
+            "lime_weight": -0.003256
+          }
+        ],
+        "explanation_es": "Nodo AGS_VOX_08 | Probabilidad MLP 48–72h: 1.0% (base poblacional φ₀ = 15.3%). Principales factores que INCREMENTAN el riesgo: Distancia a Parcelas Agrícolas (600 m, +0.078), Elevación (1,980 m, +0.058), Déficit de Presión de Vapor (VPD) (1.2 kPa, +0.041). Factores PROTECTORES que reducen el riesgo: Distancia a Caminos/Carreteras (210 m, -0.170), Humedad Relativa Mínima (53.0 %, -0.083), Humedad del Suelo (0–7 cm) (0.362 m³/m³, -0.047). Efecto espacial agrupado (Interfaz Agrícola + Caminos): -0.091. ACCIÓN NOM-015 / CONAFOR: Condición base segura; mantener vigilancia satelital rutinaria y cumplimiento ordinario de horarios NOM-015.",
+        "explanation_en": "Node AGS_VOX_08 | 48–72h MLP Ignition Probability: 1.0% (population baseline φ₀ = 15.3%). Top RISK-INCREASING drivers: Distance to Agriculture (600 m, +0.078), Elevation (1,980 m, +0.058), Peak Vapor Pressure Deficit (1.2 kPa, +0.041). Top PROTECTIVE buffers: Distance to Roads (210 m, -0.170), Min Relative Humidity (53.0 %, -0.083), Soil Moisture (0–7 cm) (0.362 m³/m³, -0.047). Grouped anthropogenic-interface effect (Agriculture + Roads): -0.091. NOM-015 / CONAFOR ACTION: Baseline safe condition; maintain routine satellite monitoring and standard NOM-015 burn-window compliance.",
+        "reference_global_consistency": {
+          "activity10_shap_vs_lime_spearman_rho": 0.9090909090909092,
+          "activity10_classification": "EXPLAINABLE AND READY"
+        },
+        "xai_latency_ms": 16.104
+      },
+      "persistence": {
+        "storage_mode": "in_memory_fallback",
+        "audit_logged": true
+      },
+      "latency_breakdown_ms": {
+        "L_net": 0.0,
+        "L_pred": 2.146,
+        "L_xai": 16.104,
+        "L_db": 0.008,
+        "L_total": 18.325
+      },
+      "scenario_meta": {
+        "scenario_id": "Scenario 1",
+        "title": "Typical Operational Scenario (Monsoon Hydrated Valley)",
+        "short_label": "S1: Typical\n(AGS_VOX_08)",
+        "reference_date": "2024-06-23",
+        "fuel_type": "Matorral Submontano",
+        "observed_y": 0
+      }
+    },
+    {
+      "assessment_id": "4b08d92a-0496-49a4-992e-80f0121e5a61",
+      "created_at": "2026-11-27T15:50:23.939411+00:00",
+      "voxel_id": "AGS_VOX_14",
+      "dataset_voxel_id": "AGS_V14",
+      "telemetry": {
+        "dist_agri_m": 350.0,
+        "dist_roads_m": 110.0,
+        "temp_2m_max_c": 32.3525,
+        "rh_2m_min_pct": 10.0,
+        "soil_moist_mean": 0.1542,
+        "vpd_max_kpa": 3.3852,
+        "ndmi": 0.1825,
+        "slope_deg": 6.5,
+        "elevation_m": 1910.0,
+        "vpd_72h_max_kpa": 3.7058,
+        "precip_72h_sum_mm": 0.0,
+        "days_since_rain": 13.0
+      },
+      "prediction": {
+        "voxel_id": "AGS_VOX_14",
+        "dataset_voxel_id": "AGS_V14",
+        "ignition_prob_mlp": 0.967479,
+        "ignition_prob_mlp_pca3": 0.628606,
+        "screening_prob_svc": 0.174361,
+        "thresholds": {
+          "mlp_tau_opt": 0.615,
+          "svc_tau_sens": 0.0977,
+          "c0_advisory_guardrail": 0.35
+        },
+        "alert_tier": "STAGE 2: RED DISPATCH — BRIGADE MOBILIZATION",
+        "alert_stage": 2,
+        "alert_reason": "MLP ignition probability (0.967) exceeds dispatch threshold tau*=0.615.",
+        "pca_projection": {
+          "PC1": 3.715,
+          "PC2": -1.2483,
+          "PC3": 1.6395,
+          "quadrant": "Quadrant IV (Extreme Pyro-Anthropogenic Apex)"
+        },
+        "pyro_climatic_regime": {
+          "cluster_id": 2,
+          "cluster_name": "Cluster 2: Extreme Heatwave & Drought Desiccation Apex",
+          "cluster_short_name": "C2: Extreme Heatwave Apex"
+        },
+        "telemetry_diagnostics": {
+          "reported_vpd_kpa": 3.3852,
+          "tetens_vpd_reference_kpa": 4.3651
+        },
+        "model_metadata": {
+          "primary_classifier": "MLPClassifier (64x32 ReLU, 12D, Test ROC-AUC=0.9049)",
+          "screening_companion": "SVC (RBF, class_weight=balanced, Brier=0.0415)",
+          "segmentation_model": "KMeans (K*=4, 3D Orthogonal PCA, Silhouette=0.3039)"
+        },
+        "prediction_latency_ms": 1.55
+      },
+      "explainability": {
+        "voxel_id": "AGS_VOX_14",
+        "xai_method": "KernelSHAP+LIME",
+        "predicted_prob_mlp": 0.967479,
+        "expected_value_phi0": 0.153412,
+        "reconstructed_prob": 0.967479,
+        "additivity_error": 1.11e-16,
+        "grouped_spatial_shap": 0.304694,
+        "shap_attributions": {
+          "dist_agri_m": 0.252787,
+          "dist_roads_m": 0.051907,
+          "temp_2m_max_c": 0.0,
+          "rh_2m_min_pct": 0.085453,
+          "soil_moist_mean": 0.059201,
+          "vpd_max_kpa": 0.044737,
+          "ndmi": 0.080786,
+          "slope_deg": 0.052888,
+          "elevation_m": 0.129437,
+          "vpd_72h_max_kpa": 0.0,
+          "precip_72h_sum_mm": 0.025312,
+          "days_since_rain": 0.031559
+        },
+        "lime_attributions": {
+          "dist_agri_m": 0.128076,
+          "dist_roads_m": -0.081451,
+          "temp_2m_max_c": 0.110119,
+          "rh_2m_min_pct": 0.078394,
+          "soil_moist_mean": 0.079405,
+          "vpd_max_kpa": 0.174226,
+          "ndmi": 0.005669,
+          "slope_deg": 0.010698,
+          "elevation_m": 0.065416,
+          "vpd_72h_max_kpa": 0.187356,
+          "precip_72h_sum_mm": 0.00475,
+          "days_since_rain": 0.01532
+        },
+        "lime_local_r2": 0.4822,
+        "top_positive_drivers": [
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 350.0,
+            "formatted_value": "350 m",
+            "shap_value": 0.25279
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 1910.0,
+            "formatted_value": "1,910 m",
+            "shap_value": 0.12944
+          },
+          {
+            "feature": "rh_2m_min_pct",
+            "label_en": "Min Relative Humidity",
+            "label_es": "Humedad Relativa Mínima",
+            "raw_value": 10.0,
+            "formatted_value": "10.0 %",
+            "shap_value": 0.08545
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": 0.1825,
+            "formatted_value": "0.182 idx",
+            "shap_value": 0.08079
+          }
+        ],
+        "top_negative_drivers": [],
+        "waterfall": [
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 350.0,
+            "formatted_value": "350 m",
+            "shap_value": 0.252787,
+            "lime_weight": 0.128076
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 1910.0,
+            "formatted_value": "1,910 m",
+            "shap_value": 0.129437,
+            "lime_weight": 0.065416
+          },
+          {
+            "feature": "rh_2m_min_pct",
+            "label_en": "Min Relative Humidity",
+            "label_es": "Humedad Relativa Mínima",
+            "raw_value": 10.0,
+            "formatted_value": "10.0 %",
+            "shap_value": 0.085453,
+            "lime_weight": 0.078394
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": 0.1825,
+            "formatted_value": "0.182 idx",
+            "shap_value": 0.080786,
+            "lime_weight": 0.005669
+          },
+          {
+            "feature": "soil_moist_mean",
+            "label_en": "Soil Moisture (0–7 cm)",
+            "label_es": "Humedad del Suelo (0–7 cm)",
+            "raw_value": 0.1542,
+            "formatted_value": "0.154 m³/m³",
+            "shap_value": 0.059201,
+            "lime_weight": 0.079405
+          },
+          {
+            "feature": "slope_deg",
+            "label_en": "Terrain Slope",
+            "label_es": "Pendiente del Terreno",
+            "raw_value": 6.5,
+            "formatted_value": "6.5 °",
+            "shap_value": 0.052888,
+            "lime_weight": 0.010698
+          },
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 110.0,
+            "formatted_value": "110 m",
+            "shap_value": 0.051907,
+            "lime_weight": -0.081451
+          },
+          {
+            "feature": "vpd_max_kpa",
+            "label_en": "Peak Vapor Pressure Deficit",
+            "label_es": "Déficit de Presión de Vapor (VPD)",
+            "raw_value": 3.3852,
+            "formatted_value": "3.4 kPa",
+            "shap_value": 0.044737,
+            "lime_weight": 0.174226
+          },
+          {
+            "feature": "days_since_rain",
+            "label_en": "Consecutive Dry Days",
+            "label_es": "Días Consecutivos sin Lluvia",
+            "raw_value": 13.0,
+            "formatted_value": "13 d",
+            "shap_value": 0.031559,
+            "lime_weight": 0.01532
+          },
+          {
+            "feature": "precip_72h_sum_mm",
+            "label_en": "72h Accumulated Precipitation",
+            "label_es": "Precipitación Acumulada (72 h)",
+            "raw_value": 0.0,
+            "formatted_value": "0.0 mm",
+            "shap_value": 0.025312,
+            "lime_weight": 0.00475
+          },
+          {
+            "feature": "temp_2m_max_c",
+            "label_en": "Max Temperature (2m)",
+            "label_es": "Temperatura Máxima (2 m)",
+            "raw_value": 32.3525,
+            "formatted_value": "32.4 °C",
+            "shap_value": 0.0,
+            "lime_weight": 0.110119
+          },
+          {
+            "feature": "vpd_72h_max_kpa",
+            "label_en": "72h Peak VPD",
+            "label_es": "VPD Máximo Acumulado (72 h)",
+            "raw_value": 3.7058,
+            "formatted_value": "3.7 kPa",
+            "shap_value": 0.0,
+            "lime_weight": 0.187356
+          }
+        ],
+        "explanation_es": "Nodo AGS_VOX_14 | Probabilidad MLP 48–72h: 96.7% (base poblacional φ₀ = 15.3%). Principales factores que INCREMENTAN el riesgo: Distancia a Parcelas Agrícolas (350 m, +0.253), Elevación (1,910 m, +0.129), Humedad Relativa Mínima (10.0 %, +0.085). Factores PROTECTORES que reducen el riesgo: sin amortiguadores protectores dominantes. Efecto espacial agrupado (Interfaz Agrícola + Caminos): +0.305. ACCIÓN NOM-015 / CONAFOR: Suspender inmediatamente quemas agrícolas (roza y quema), activar despacho preventivo de brigadas comunitarias y barrido térmico PTZ en el corredor evaluado.",
+        "explanation_en": "Node AGS_VOX_14 | 48–72h MLP Ignition Probability: 96.7% (population baseline φ₀ = 15.3%). Top RISK-INCREASING drivers: Distance to Agriculture (350 m, +0.253), Elevation (1,910 m, +0.129), Min Relative Humidity (10.0 %, +0.085). Top PROTECTIVE buffers: no strong protective buffers. Grouped anthropogenic-interface effect (Agriculture + Roads): +0.305. NOM-015 / CONAFOR ACTION: Immediately suspend agricultural burns, pre-position community fire brigades, and initiate PTZ thermal corridor sweep.",
+        "reference_global_consistency": {
+          "activity10_shap_vs_lime_spearman_rho": 0.9090909090909092,
+          "activity10_classification": "EXPLAINABLE AND READY"
+        },
+        "xai_latency_ms": 11.426
+      },
+      "persistence": {
+        "storage_mode": "in_memory_fallback",
+        "audit_logged": true
+      },
+      "latency_breakdown_ms": {
+        "L_net": 0.0,
+        "L_pred": 1.55,
+        "L_xai": 11.426,
+        "L_db": 0.012,
+        "L_total": 13.051
+      },
+      "scenario_meta": {
+        "scenario_id": "Scenario 2",
+        "title": "High-Impact Scenario (Quadrant IV Heatwave Apex)",
+        "short_label": "S2: High-Impact\n(AGS_VOX_14 Q-IV)",
+        "reference_date": "2023-06-03",
+        "fuel_type": "Pastizal Inducido",
+        "observed_y": 1
+      }
+    },
+    {
+      "assessment_id": "4984f345-9a11-4724-85a3-756ebfa45c53",
+      "created_at": "2026-11-27T15:50:23.952480+00:00",
+      "voxel_id": "AGS_VOX_14",
+      "dataset_voxel_id": "AGS_V14",
+      "telemetry": {
+        "dist_agri_m": 350.0,
+        "dist_roads_m": 110.0,
+        "temp_2m_max_c": 19.6525,
+        "rh_2m_min_pct": 37.0,
+        "soil_moist_mean": 0.2489,
+        "vpd_max_kpa": 1.0701,
+        "ndmi": -0.0619,
+        "slope_deg": 6.5,
+        "elevation_m": 1910.0,
+        "vpd_72h_max_kpa": 1.0701,
+        "precip_72h_sum_mm": 0.0,
+        "days_since_rain": 1.0
+      },
+      "prediction": {
+        "voxel_id": "AGS_VOX_14",
+        "dataset_voxel_id": "AGS_V14",
+        "ignition_prob_mlp": 0.415331,
+        "ignition_prob_mlp_pca3": 0.372965,
+        "screening_prob_svc": 0.096513,
+        "thresholds": {
+          "mlp_tau_opt": 0.615,
+          "svc_tau_sens": 0.0977,
+          "c0_advisory_guardrail": 0.35
+        },
+        "alert_tier": "STAGE 1: YELLOW WATCH — NOM-015 & PTZ CAMERA SCAN",
+        "alert_stage": 1,
+        "alert_reason": "Activity 10 Cluster 0 Winter Cured-Biomass Guardrail triggered (NDMI=-0.062 < 0, MLP=0.415 >= 0.35).",
+        "pca_projection": {
+          "PC1": -0.6786,
+          "PC2": -2.1534,
+          "PC3": -2.2519,
+          "quadrant": "Quadrant III (Hydrated Agricultural Valley)"
+        },
+        "pyro_climatic_regime": {
+          "cluster_id": 0,
+          "cluster_name": "Cluster 0: Dormant Cured-Biomass Agricultural Valley",
+          "cluster_short_name": "C0: Dormant Cured Valley"
+        },
+        "telemetry_diagnostics": {
+          "reported_vpd_kpa": 1.0701,
+          "tetens_vpd_reference_kpa": 1.4417
+        },
+        "model_metadata": {
+          "primary_classifier": "MLPClassifier (64x32 ReLU, 12D, Test ROC-AUC=0.9049)",
+          "screening_companion": "SVC (RBF, class_weight=balanced, Brier=0.0415)",
+          "segmentation_model": "KMeans (K*=4, 3D Orthogonal PCA, Silhouette=0.3039)"
+        },
+        "prediction_latency_ms": 1.587
+      },
+      "explainability": {
+        "voxel_id": "AGS_VOX_14",
+        "xai_method": "KernelSHAP+LIME",
+        "predicted_prob_mlp": 0.415331,
+        "expected_value_phi0": 0.153412,
+        "reconstructed_prob": 0.415331,
+        "additivity_error": 0.0,
+        "grouped_spatial_shap": 0.11056,
+        "shap_attributions": {
+          "dist_agri_m": 0.212474,
+          "dist_roads_m": -0.101914,
+          "temp_2m_max_c": 0.046205,
+          "rh_2m_min_pct": 0.0,
+          "soil_moist_mean": -0.040651,
+          "vpd_max_kpa": -0.11486,
+          "ndmi": 0.007362,
+          "slope_deg": 0.087464,
+          "elevation_m": 0.0,
+          "vpd_72h_max_kpa": 0.047696,
+          "precip_72h_sum_mm": 0.024685,
+          "days_since_rain": 0.093458
+        },
+        "lime_attributions": {
+          "dist_agri_m": 0.109851,
+          "dist_roads_m": -0.106653,
+          "temp_2m_max_c": 0.00436,
+          "rh_2m_min_pct": -0.002695,
+          "soil_moist_mean": -0.001473,
+          "vpd_max_kpa": -0.013051,
+          "ndmi": 0.034101,
+          "slope_deg": 0.021119,
+          "elevation_m": 0.03777,
+          "vpd_72h_max_kpa": 0.016281,
+          "precip_72h_sum_mm": -0.001809,
+          "days_since_rain": 0.058565
+        },
+        "lime_local_r2": 0.2587,
+        "top_positive_drivers": [
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 350.0,
+            "formatted_value": "350 m",
+            "shap_value": 0.21247
+          },
+          {
+            "feature": "days_since_rain",
+            "label_en": "Consecutive Dry Days",
+            "label_es": "Días Consecutivos sin Lluvia",
+            "raw_value": 1.0,
+            "formatted_value": "1 d",
+            "shap_value": 0.09346
+          },
+          {
+            "feature": "slope_deg",
+            "label_en": "Terrain Slope",
+            "label_es": "Pendiente del Terreno",
+            "raw_value": 6.5,
+            "formatted_value": "6.5 °",
+            "shap_value": 0.08746
+          },
+          {
+            "feature": "vpd_72h_max_kpa",
+            "label_en": "72h Peak VPD",
+            "label_es": "VPD Máximo Acumulado (72 h)",
+            "raw_value": 1.0701,
+            "formatted_value": "1.1 kPa",
+            "shap_value": 0.0477
+          }
+        ],
+        "top_negative_drivers": [
+          {
+            "feature": "vpd_max_kpa",
+            "label_en": "Peak Vapor Pressure Deficit",
+            "label_es": "Déficit de Presión de Vapor (VPD)",
+            "raw_value": 1.0701,
+            "formatted_value": "1.1 kPa",
+            "shap_value": -0.11486
+          },
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 110.0,
+            "formatted_value": "110 m",
+            "shap_value": -0.10191
+          },
+          {
+            "feature": "soil_moist_mean",
+            "label_en": "Soil Moisture (0–7 cm)",
+            "label_es": "Humedad del Suelo (0–7 cm)",
+            "raw_value": 0.2489,
+            "formatted_value": "0.249 m³/m³",
+            "shap_value": -0.04065
+          }
+        ],
+        "waterfall": [
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 350.0,
+            "formatted_value": "350 m",
+            "shap_value": 0.212474,
+            "lime_weight": 0.109851
+          },
+          {
+            "feature": "vpd_max_kpa",
+            "label_en": "Peak Vapor Pressure Deficit",
+            "label_es": "Déficit de Presión de Vapor (VPD)",
+            "raw_value": 1.0701,
+            "formatted_value": "1.1 kPa",
+            "shap_value": -0.11486,
+            "lime_weight": -0.013051
+          },
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 110.0,
+            "formatted_value": "110 m",
+            "shap_value": -0.101914,
+            "lime_weight": -0.106653
+          },
+          {
+            "feature": "days_since_rain",
+            "label_en": "Consecutive Dry Days",
+            "label_es": "Días Consecutivos sin Lluvia",
+            "raw_value": 1.0,
+            "formatted_value": "1 d",
+            "shap_value": 0.093458,
+            "lime_weight": 0.058565
+          },
+          {
+            "feature": "slope_deg",
+            "label_en": "Terrain Slope",
+            "label_es": "Pendiente del Terreno",
+            "raw_value": 6.5,
+            "formatted_value": "6.5 °",
+            "shap_value": 0.087464,
+            "lime_weight": 0.021119
+          },
+          {
+            "feature": "vpd_72h_max_kpa",
+            "label_en": "72h Peak VPD",
+            "label_es": "VPD Máximo Acumulado (72 h)",
+            "raw_value": 1.0701,
+            "formatted_value": "1.1 kPa",
+            "shap_value": 0.047696,
+            "lime_weight": 0.016281
+          },
+          {
+            "feature": "temp_2m_max_c",
+            "label_en": "Max Temperature (2m)",
+            "label_es": "Temperatura Máxima (2 m)",
+            "raw_value": 19.6525,
+            "formatted_value": "19.7 °C",
+            "shap_value": 0.046205,
+            "lime_weight": 0.00436
+          },
+          {
+            "feature": "soil_moist_mean",
+            "label_en": "Soil Moisture (0–7 cm)",
+            "label_es": "Humedad del Suelo (0–7 cm)",
+            "raw_value": 0.2489,
+            "formatted_value": "0.249 m³/m³",
+            "shap_value": -0.040651,
+            "lime_weight": -0.001473
+          },
+          {
+            "feature": "precip_72h_sum_mm",
+            "label_en": "72h Accumulated Precipitation",
+            "label_es": "Precipitación Acumulada (72 h)",
+            "raw_value": 0.0,
+            "formatted_value": "0.0 mm",
+            "shap_value": 0.024685,
+            "lime_weight": -0.001809
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": -0.0619,
+            "formatted_value": "-0.062 idx",
+            "shap_value": 0.007362,
+            "lime_weight": 0.034101
+          },
+          {
+            "feature": "rh_2m_min_pct",
+            "label_en": "Min Relative Humidity",
+            "label_es": "Humedad Relativa Mínima",
+            "raw_value": 37.0,
+            "formatted_value": "37.0 %",
+            "shap_value": 0.0,
+            "lime_weight": -0.002695
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 1910.0,
+            "formatted_value": "1,910 m",
+            "shap_value": 0.0,
+            "lime_weight": 0.03777
+          }
+        ],
+        "explanation_es": "Nodo AGS_VOX_14 | Probabilidad MLP 48–72h: 41.5% (base poblacional φ₀ = 15.3%). Principales factores que INCREMENTAN el riesgo: Distancia a Parcelas Agrícolas (350 m, +0.212), Días Consecutivos sin Lluvia (1 d, +0.093), Pendiente del Terreno (6.5 °, +0.087). Factores PROTECTORES que reducen el riesgo: Déficit de Presión de Vapor (VPD) (1.1 kPa, -0.115), Distancia a Caminos/Carreteras (110 m, -0.102), Humedad del Suelo (0–7 cm) (0.249 m³/m³, -0.041). Efecto espacial agrupado (Interfaz Agrícola + Caminos): +0.111. ACCIÓN NOM-015 / CONAFOR: Activar Vigilancia Amarilla; verificar avisos de quema NOM-015, revisar brechas cortafuego y mantener monitoreo con cámara PTZ.",
+        "explanation_en": "Node AGS_VOX_14 | 48–72h MLP Ignition Probability: 41.5% (population baseline φ₀ = 15.3%). Top RISK-INCREASING drivers: Distance to Agriculture (350 m, +0.212), Consecutive Dry Days (1 d, +0.093), Terrain Slope (6.5 °, +0.087). Top PROTECTIVE buffers: Peak Vapor Pressure Deficit (1.1 kPa, -0.115), Distance to Roads (110 m, -0.102), Soil Moisture (0–7 cm) (0.249 m³/m³, -0.041). Grouped anthropogenic-interface effect (Agriculture + Roads): +0.111. NOM-015 / CONAFOR ACTION: Activate Yellow Watch; audit NOM-015 burn permits, inspect firebreaks, and maintain PTZ camera surveillance.",
+        "reference_global_consistency": {
+          "activity10_shap_vs_lime_spearman_rho": 0.9090909090909092,
+          "activity10_classification": "EXPLAINABLE AND READY"
+        },
+        "xai_latency_ms": 13.514
+      },
+      "persistence": {
+        "storage_mode": "in_memory_fallback",
+        "audit_logged": true
+      },
+      "latency_breakdown_ms": {
+        "L_net": 0.0,
+        "L_pred": 1.587,
+        "L_xai": 13.514,
+        "L_db": 0.007,
+        "L_total": 15.163
+      },
+      "scenario_meta": {
+        "scenario_id": "Scenario 3",
+        "title": "Explainability & C0 Guardrail Scenario (Winter Cured Biomass)",
+        "short_label": "S3: XAI Guardrail\n(AGS_VOX_14 C0)",
+        "reference_date": "2023-01-01",
+        "fuel_type": "Pastizal Inducido",
+        "observed_y": 1
+      }
+    },
+    {
+      "assessment_id": "848fdc5b-315b-47d1-81cd-944816db6508",
+      "created_at": "2026-11-27T15:50:23.967661+00:00",
+      "voxel_id": "AGS_VOX_16",
+      "dataset_voxel_id": "AGS_V16",
+      "telemetry": {
+        "dist_agri_m": 4800.0,
+        "dist_roads_m": 2100.0,
+        "temp_2m_max_c": 18.3425,
+        "rh_2m_min_pct": 23.0,
+        "soil_moist_mean": 0.2402,
+        "vpd_max_kpa": 1.791,
+        "ndmi": 0.1576,
+        "slope_deg": 33.5,
+        "elevation_m": 2850.0,
+        "vpd_72h_max_kpa": 1.791,
+        "precip_72h_sum_mm": 0.0,
+        "days_since_rain": 11.0
+      },
+      "prediction": {
+        "voxel_id": "AGS_VOX_16",
+        "dataset_voxel_id": "AGS_V16",
+        "ignition_prob_mlp": 0.0,
+        "ignition_prob_mlp_pca3": 0.004307,
+        "screening_prob_svc": 0.000352,
+        "thresholds": {
+          "mlp_tau_opt": 0.615,
+          "svc_tau_sens": 0.0977,
+          "c0_advisory_guardrail": 0.35
+        },
+        "alert_tier": "STAGE 0: BASELINE WATCH",
+        "alert_stage": 0,
+        "alert_reason": "Both MLP (0.000 < 0.615) and SVC (0.000 < 0.0977) remain within baseline bounds.",
+        "pca_projection": {
+          "PC1": -1.8357,
+          "PC2": 4.1606,
+          "PC3": -0.163,
+          "quadrant": "Quadrant II (Humid Sierra Fria Sanctuary)"
+        },
+        "pyro_climatic_regime": {
+          "cluster_id": 1,
+          "cluster_name": "Cluster 1: High-Altitude Sierra Fria Forest Sanctuary",
+          "cluster_short_name": "C1: Sierra Fria Sanctuary"
+        },
+        "telemetry_diagnostics": {
+          "reported_vpd_kpa": 1.791,
+          "tetens_vpd_reference_kpa": 1.6238
+        },
+        "model_metadata": {
+          "primary_classifier": "MLPClassifier (64x32 ReLU, 12D, Test ROC-AUC=0.9049)",
+          "screening_companion": "SVC (RBF, class_weight=balanced, Brier=0.0415)",
+          "segmentation_model": "KMeans (K*=4, 3D Orthogonal PCA, Silhouette=0.3039)"
+        },
+        "prediction_latency_ms": 1.384
+      },
+      "explainability": {
+        "voxel_id": "AGS_VOX_16",
+        "xai_method": "KernelSHAP+LIME",
+        "predicted_prob_mlp": 0.0,
+        "expected_value_phi0": 0.153412,
+        "reconstructed_prob": 0.0,
+        "additivity_error": 8.134e-18,
+        "grouped_spatial_shap": 0.038439,
+        "shap_attributions": {
+          "dist_agri_m": -0.233941,
+          "dist_roads_m": 0.27238,
+          "temp_2m_max_c": -0.068424,
+          "rh_2m_min_pct": -0.017453,
+          "soil_moist_mean": -0.019344,
+          "vpd_max_kpa": 0.0,
+          "ndmi": -0.027829,
+          "slope_deg": -0.009561,
+          "elevation_m": -0.054386,
+          "vpd_72h_max_kpa": -0.020508,
+          "precip_72h_sum_mm": 0.0,
+          "days_since_rain": 0.025653
+        },
+        "lime_attributions": {
+          "dist_agri_m": -0.212722,
+          "dist_roads_m": 0.220802,
+          "temp_2m_max_c": -0.062256,
+          "rh_2m_min_pct": 0.007416,
+          "soil_moist_mean": -0.00067,
+          "vpd_max_kpa": 0.00141,
+          "ndmi": -0.003179,
+          "slope_deg": -0.040529,
+          "elevation_m": -0.079501,
+          "vpd_72h_max_kpa": -0.00324,
+          "precip_72h_sum_mm": -0.003873,
+          "days_since_rain": 0.01775
+        },
+        "lime_local_r2": 0.3093,
+        "top_positive_drivers": [
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 2100.0,
+            "formatted_value": "2,100 m",
+            "shap_value": 0.27238
+          },
+          {
+            "feature": "days_since_rain",
+            "label_en": "Consecutive Dry Days",
+            "label_es": "Días Consecutivos sin Lluvia",
+            "raw_value": 11.0,
+            "formatted_value": "11 d",
+            "shap_value": 0.02565
+          }
+        ],
+        "top_negative_drivers": [
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 4800.0,
+            "formatted_value": "4,800 m",
+            "shap_value": -0.23394
+          },
+          {
+            "feature": "temp_2m_max_c",
+            "label_en": "Max Temperature (2m)",
+            "label_es": "Temperatura Máxima (2 m)",
+            "raw_value": 18.3425,
+            "formatted_value": "18.3 °C",
+            "shap_value": -0.06842
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 2850.0,
+            "formatted_value": "2,850 m",
+            "shap_value": -0.05439
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": 0.1576,
+            "formatted_value": "0.158 idx",
+            "shap_value": -0.02783
+          }
+        ],
+        "waterfall": [
+          {
+            "feature": "dist_roads_m",
+            "label_en": "Distance to Roads",
+            "label_es": "Distancia a Caminos/Carreteras",
+            "raw_value": 2100.0,
+            "formatted_value": "2,100 m",
+            "shap_value": 0.27238,
+            "lime_weight": 0.220802
+          },
+          {
+            "feature": "dist_agri_m",
+            "label_en": "Distance to Agriculture",
+            "label_es": "Distancia a Parcelas Agrícolas",
+            "raw_value": 4800.0,
+            "formatted_value": "4,800 m",
+            "shap_value": -0.233941,
+            "lime_weight": -0.212722
+          },
+          {
+            "feature": "temp_2m_max_c",
+            "label_en": "Max Temperature (2m)",
+            "label_es": "Temperatura Máxima (2 m)",
+            "raw_value": 18.3425,
+            "formatted_value": "18.3 °C",
+            "shap_value": -0.068424,
+            "lime_weight": -0.062256
+          },
+          {
+            "feature": "elevation_m",
+            "label_en": "Elevation",
+            "label_es": "Elevación",
+            "raw_value": 2850.0,
+            "formatted_value": "2,850 m",
+            "shap_value": -0.054386,
+            "lime_weight": -0.079501
+          },
+          {
+            "feature": "ndmi",
+            "label_en": "Canopy Moisture (NDMI)",
+            "label_es": "Humedad del Dosel Vegetal (NDMI)",
+            "raw_value": 0.1576,
+            "formatted_value": "0.158 idx",
+            "shap_value": -0.027829,
+            "lime_weight": -0.003179
+          },
+          {
+            "feature": "days_since_rain",
+            "label_en": "Consecutive Dry Days",
+            "label_es": "Días Consecutivos sin Lluvia",
+            "raw_value": 11.0,
+            "formatted_value": "11 d",
+            "shap_value": 0.025653,
+            "lime_weight": 0.01775
+          },
+          {
+            "feature": "vpd_72h_max_kpa",
+            "label_en": "72h Peak VPD",
+            "label_es": "VPD Máximo Acumulado (72 h)",
+            "raw_value": 1.791,
+            "formatted_value": "1.8 kPa",
+            "shap_value": -0.020508,
+            "lime_weight": -0.00324
+          },
+          {
+            "feature": "soil_moist_mean",
+            "label_en": "Soil Moisture (0–7 cm)",
+            "label_es": "Humedad del Suelo (0–7 cm)",
+            "raw_value": 0.2402,
+            "formatted_value": "0.240 m³/m³",
+            "shap_value": -0.019344,
+            "lime_weight": -0.00067
+          },
+          {
+            "feature": "rh_2m_min_pct",
+            "label_en": "Min Relative Humidity",
+            "label_es": "Humedad Relativa Mínima",
+            "raw_value": 23.0,
+            "formatted_value": "23.0 %",
+            "shap_value": -0.017453,
+            "lime_weight": 0.007416
+          },
+          {
+            "feature": "slope_deg",
+            "label_en": "Terrain Slope",
+            "label_es": "Pendiente del Terreno",
+            "raw_value": 33.5,
+            "formatted_value": "33.5 °",
+            "shap_value": -0.009561,
+            "lime_weight": -0.040529
+          },
+          {
+            "feature": "vpd_max_kpa",
+            "label_en": "Peak Vapor Pressure Deficit",
+            "label_es": "Déficit de Presión de Vapor (VPD)",
+            "raw_value": 1.791,
+            "formatted_value": "1.8 kPa",
+            "shap_value": 0.0,
+            "lime_weight": 0.00141
+          },
+          {
+            "feature": "precip_72h_sum_mm",
+            "label_en": "72h Accumulated Precipitation",
+            "label_es": "Precipitación Acumulada (72 h)",
+            "raw_value": 0.0,
+            "formatted_value": "0.0 mm",
+            "shap_value": 0.0,
+            "lime_weight": -0.003873
+          }
+        ],
+        "explanation_es": "Nodo AGS_VOX_16 | Probabilidad MLP 48–72h: 0.0% (base poblacional φ₀ = 15.3%). Principales factores que INCREMENTAN el riesgo: Distancia a Caminos/Carreteras (2,100 m, +0.272), Días Consecutivos sin Lluvia (11 d, +0.026). Factores PROTECTORES que reducen el riesgo: Distancia a Parcelas Agrícolas (4,800 m, -0.234), Temperatura Máxima (2 m) (18.3 °C, -0.068), Elevación (2,850 m, -0.054). Efecto espacial agrupado (Interfaz Agrícola + Caminos): +0.038. ACCIÓN NOM-015 / CONAFOR: Condición base segura; mantener vigilancia satelital rutinaria y cumplimiento ordinario de horarios NOM-015.",
+        "explanation_en": "Node AGS_VOX_16 | 48–72h MLP Ignition Probability: 0.0% (population baseline φ₀ = 15.3%). Top RISK-INCREASING drivers: Distance to Roads (2,100 m, +0.272), Consecutive Dry Days (11 d, +0.026). Top PROTECTIVE buffers: Distance to Agriculture (4,800 m, -0.234), Max Temperature (2m) (18.3 °C, -0.068), Elevation (2,850 m, -0.054). Grouped anthropogenic-interface effect (Agriculture + Roads): +0.038. NOM-015 / CONAFOR ACTION: Baseline safe condition; maintain routine satellite monitoring and standard NOM-015 burn-window compliance.",
+        "reference_global_consistency": {
+          "activity10_shap_vs_lime_spearman_rho": 0.9090909090909092,
+          "activity10_classification": "EXPLAINABLE AND READY"
+        },
+        "xai_latency_ms": 11.171
+      },
+      "persistence": {
+        "storage_mode": "in_memory_fallback",
+        "audit_logged": true
+      },
+      "latency_breakdown_ms": {
+        "L_net": 0.0,
+        "L_pred": 1.384,
+        "L_xai": 11.171,
+        "L_db": 0.007,
+        "L_total": 12.612
+      },
+      "scenario_meta": {
+        "scenario_id": "Scenario 4",
+        "title": "Deployment & PostgreSQL Audit Scenario (Sierra Fría Sanctuary)",
+        "short_label": "S4: Deployment\n(AGS_VOX_16 C1)",
+        "reference_date": "2024-10-28",
+        "fuel_type": "Bosque de Pino",
+        "observed_y": 0
+      }
+    }
+  ]
+}
